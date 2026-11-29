@@ -1,8 +1,8 @@
 # 2026-11 owner decision worksheet
 
 Draft reference for [PR #25](https://github.com/datopsis/container-hardening/pull/25),
-prepared 2026-11-29 following the owner's direction to proceed. **Recommendations
-only: no decision, approval, review signature, or review date is recorded here.**
+prepared 2026-11-29 following the owner's direction to proceed. **Owner decisions are recorded under questions 1–6; all rule-level
+determinations remain proposals. No review metadata or approvals are supplied.**
 Ask one numbered question at a time. CAT I items come first; later dependencies
 may remain open. Source adoption is already directed; the historical drift
 report's RHEL hold recommendation is superseded by the adoption record.
@@ -18,8 +18,9 @@ Current evidence: [adoption](2026-11-disa-adoption.md),
 [per-rule drift](2026-11-disa-refresh.md), [roadmap](../ROADMAP.md),
 [profile](../../examples/reference-web-server/hardening-profile.json),
 [control decisions](../../examples/reference-web-server/decisions.json).
-All file/field changes below are **possible later owner-directed changes**.
-This PR addition changes only this document.
+Options remain historical recommendations unless an owner decision explicitly
+selects them. This update adds draft worksheets and a batch summary, without
+changing the profile, standard, baseline or existing control decisions.
 
 ## What can turn the five tests green
 
@@ -45,6 +46,8 @@ assertions, or review metadata to make this worksheet pass.
 
 ## 1. CAT I: Application Server log off-loading
 
+Owner decision 2026-11-29: PLATFORM owns V-204833 log off-loading. Keep the existing profile value. Strengthen the PLT-09 handoff to identify the platform log collector and require proof of the transfer interval. IMG-19 stdout is never off-loading evidence.
+
 V-204833 was promoted from CAT II to CAT I. It requires real-time off-loading for interconnected systems and weekly off-loading for standalone systems. An image emitting logs to stdout does not prove that its platform collects and transfers them; the application assessment and platform handoff must agree.
 
 **Recorded state:** V4R6 has 137 rules; PLT-09 already records the priority. The reference profile records Application Server `applies: false`, with both review fields null. AU-4(1) remains a platform handoff.
@@ -61,9 +64,27 @@ V-204833 was promoted from CAT II to CAT I. It requires real-time off-loading fo
 
 **Recommendation (not a review):** Ask first who operates the collector and what proves the transfer interval. Retain the ownership boundary; do not treat IMG-19 output as off-loading evidence.
 
+
+### Owner-directed PLT-09 evidence handoff
+
+This draft handoff implements the owner’s decision for assessment planning;
+`docs/standard/platform.md` and the pinned profile remain unchanged. It is not
+a new universal image gate or a completed applicability review.
+
+The platform owner must identify the collector/service, central destination,
+and responsible operator; provide configuration and timestamped marker evidence
+showing real-time transfer for interconnected systems or at least weekly transfer
+for standalone systems; and demonstrate protection of the collected copy from
+workload modification. Record collection time and destination receipt time,
+clock basis, relevant interval configuration and any failures. IMG-19 stdout is
+only input to the collector and is never proof of off-loading or its interval.
+Missing collector/interval evidence remains an assessment gap.
+
 ## 2. CAT I: Web Server password, storage and supported software
 
-V-206387 and V-206431 need CAT I attention in the new Web Server assessment. The former concerns encrypted password representations; the latter protects information at rest. Anonymous service may remove a password store, but it does not prove that every mounted secret or served dataset is outside encryption scope. New CAT I V-279029 also requires supported components; IMG-01/IMG-29 are relevant image evidence, not proof for every deployed component.
+Owner decision 2026-11-29: Assess V-206387, V-206431 and V-279029 separately. For V-206387, use no-password scope with evidence of absent authentication. Assign V-206431 to the storage/keystore layer, backed by a data and secret inventory, not an inference from anonymous HTTP. Assess V-279029 against the component inventory and support lifecycle.
+
+V-206387 and V-206431 need CAT I attention in the new Web Server assessment. The former concerns password transmission; the latter specifically protects stored user identifiers and passwords, with an explicit NA condition when the server does not authorize/manage users. Anonymous service may remove a password store, but it does not prove that every mounted secret or served dataset is outside encryption scope. New CAT I V-279029 also requires supported components; IMG-01/IMG-29 are relevant image evidence, not proof for every deployed component.
 
 **Recorded state:** Web Server V4R5 records `applies: true`, unreviewed. IA-5(1) is `not-applicable` in the reference decisions; SC-28(1) is `deployment-configured` in the baseline. Neither is newly reviewed.
 
@@ -82,6 +103,8 @@ V-206387 and V-206431 need CAT I attention in the new Web Server assessment. The
 **Recommendation (not a review):** Review these three rules separately before lower-severity Web Server additions. Require a data inventory for at-rest protection, not a blanket inference from anonymous HTTP.
 
 ## 3. CAT I: RHEL host crypto, tunnels, and UBI boundary
+
+Owner decision 2026-11-29: Build a per-rule host/UBI matrix starting with the eight RHEL CAT I promotions and V-288833. Keep package presence, effective policy and module validation evidence separate; host checks never become blanket container checks.
 
 Eight host requirements move from CAT II to CAT I, and V-288833 adds a CAT I OpenSSL configuration rule. SSH services, tunnels, system crypto policy and DNS encryption primarily belong to the host. A UBI-based image can still contain cryptographic libraries, so host exclusion cannot settle its own crypto behavior.
 
@@ -107,7 +130,28 @@ Eight host requirements move from CAT II to CAT I, and V-288833 adds a CAT I Ope
 
 **Recommendation (not a review):** Use a host/UBI matrix, starting with these nine CAT I rules. Separate package presence, effective policy, and module validation evidence.
 
+
+### Draft host/UBI evidence matrix
+
+Every cell below is an evidence request, not a host/UBI applicability approval.
+No package, effective policy or validated module was verified in this task.
+Host/service rows are not blanket container requirements.
+
+| Rule | Host/UBI scope proposal | Package presence evidence needed | Effective policy evidence needed | Module validation evidence needed |
+| --- | --- | --- | --- | --- |
+| V-257989 | Host SSH server; image only if it actually runs sshd | openssh-server inventory and service exposure | Effective sshd cipher configuration | Exact active crypto module/version/environment, if validation is claimed |
+| V-257991 | Host SSH server; image only if it actually runs sshd | openssh-server inventory | Effective sshd MAC configuration | Exact active crypto module/version/environment |
+| V-258232 | Host tunnel/network stack; image only for an explicitly assigned tunnel function | Tunnel tools/services and kernel ownership | Enabled tunnels and effective encryption policy | Actual tunnel crypto module/version/environment |
+| V-258234 | Host crypto-policies; UBI package presence assessed independently | crypto-policies package inventory | Installed package is not proof of applied policy | Policy package is not a module validation certificate |
+| V-258241 | Host system policy; image policy only if that runtime consumes it | crypto-policies and runtime library inventory | Selected policy and effective consumer configuration | Consumer module/version/environment evidence |
+| V-258242 | Host bind service; image only if bind is actually its function | bind package/service inventory | Effective bind encryption configuration | Active crypto module/version/environment |
+| V-270177 | Host SSH client; image only if SSH client use exists | openssh-clients inventory and actual use | Effective client cipher configuration | Active client crypto module/version/environment |
+| V-270178 | Host SSH client; image only if SSH client use exists | openssh-clients inventory and actual use | Effective client MAC configuration | Active client crypto module/version/environment |
+| V-288833 | Host and UBI OpenSSL consumers assessed separately | OpenSSL library/package inventory | openssl.cnf inclusion of crypto-policy backend and actual consumer behavior | Exact module/version/environment and applicable validation boundary |
+
 ## 4. CAT I-linked FIPS position: IA-7, SC-13 and images protecting CUI
+
+Owner decision 2026-11-29: Keep the FIPS claim OPEN until module/version/environment validation evidence exists. Keep SC-13 research-required. Re-check IA-7 on its own merits: absence of a claim is not proof of inapplicability. Retain the GPOS FIPS 140-3 versus Application Server FIPS 140-2 wording inconsistency as unresolved.
 
 GPOS V-203649 now discusses only FIPS 140-3, while Application Server V-204758 still names FIPS 140-2. A cipher name, TLS handshake or configuration flag does not establish validated-module use in its allowed environment. Images performing their own CUI encryption need a position distinct from the platform secret store.
 
@@ -134,6 +178,8 @@ GPOS counterpart:
 
 ## 5. Application Server V4R6 applicability re-review
 
+Owner decision 2026-11-29: Generate the Application Server V4R6 rule-level draft using the repository tool with Web Server as the other source. Propose every row with a one-line reason, mark all proposals as proposals, and group them for owner batch confirmation. A shared CCI is only a suggestion. Preserve null profile reviews and the five failures; this instruction is not a source applicability review.
+
 The old review did not cover the newly pinned guide digest. Counts and a repin are mechanical; a fresh review must decide whether each rule fits an HTTP-only image, another layer, or an exact Web Server requirement sharing a CCI. The logging and crypto CAT I rules make a blanket exclusion unsafe.
 
 **Recorded state:** `disa-application-server-srg`: release V4R6; ZIP SHA-256 `7527c3b2b42a8608650c27b3db7be2bcfbf39512859b814076eefe29f1c87aaa`; `applies: false`; both review fields null. `basis` says 27 of 137 rules govern absent management/hosted applications/accounts; `evidence` is `docs/applicability/application-server-srg.md`. Rule identities and CCIs are in the [137-rule catalogue](../srg/application-server-srg/README.md); priority IDs include V-204833/CCI-001851 and V-204758/CCI-000803.
@@ -147,6 +193,8 @@ The old review did not cover the newly pinned guide digest. Counts and a repin a
 **Recommendation (not a review):** Generate a fresh draft with `python3 scripts/worksheets.py applicability new --source disa-application-server-srg --image reference-web-server --also disa-web-server-srg --out examples/reference-web-server/applicability/application-server-v4r6.json`. Decide each row; a shared CCI is only a suggestion, not proof of equivalent scope.
 
 ## 6. Web Server V4R5 applicability re-review and Group-ID migration
+
+Owner decision 2026-11-29: Generate the Web Server V4R5 rule-level draft using the repository tool with Application Server as the other source. Propose every row with a one-line reason, mark all proposals as proposals, and group them for owner batch confirmation. A shared CCI is only a suggestion. Preserve null profile reviews and the five failures; this instruction is not a source applicability review.
 
 The image serves HTTP, so the source remains a strong functional fit. The new release has 126 rules versus 102: seven HTTP/session rekeys, 25 other additions and one unrelated removal. V-206372/V-206373 already join CCI-003992 to CM-14, repairing the former CCI-001749 mapping; that mechanical repair does not assess applicability. Rule decisions must follow Group IDs and actual behavior; a source-level yes does not assess every obligation.
 
@@ -197,6 +245,11 @@ Exact new/rekeyed Web Server identities and CCIs for question 6 (all currently a
 | [V-264366](../srg/web-server-srg/rules/V-264366.md) / `SV-264366r984443_rule` | CCI-002418 → SC-8 | medium |
 | [V-279028](../srg/web-server-srg/rules/V-279028.md) / `SV-279028r1138077_rule` | CCI-002205 → AC-4 (17); CCI-000366 → CM-6 b | medium |
 | [V-279029](../srg/web-server-srg/rules/V-279029.md) / `SV-279029r1138083_rule` | CCI-003376 → SA-22 a | high |
+
+Both generated draft worksheets and the per-row batch reasons are linked in
+[applicability batches](2026-11-applicability-batches.md). Source-level profile
+values remain unchanged even where conservative proposals would require a later
+owner-directed reassessment.
 
 ## 7. Password maximum: retain or change local policy
 
@@ -647,8 +700,9 @@ may have no rule in one source; absence of a join does not waive that control.
 
 ## Validation and limits
 
-Only this Markdown worksheet changes. No profile values, decisions, review
-metadata, checkers, tests, pins, workflow gates or approvals are changed.
+This update changes this decision record and adds data/documentation drafts.
+No profile values, existing control decisions, review metadata, checkers, tests,
+pins, workflow gates or approvals are changed.
 Validation uses `python3 -m unittest discover -s tests` (176 run,
 171 passed, the same F5 failed), every tracked YAML file parsed with
 `yaml.safe_load`, tracked text checked for CR bytes, and `git diff --check`.
@@ -667,5 +721,5 @@ validation or deployment evidence is performed locally for this document.
 First owner questions, in order: **1** log off-loading responsibility/evidence;
 **2** Web Server CAT I password and at-rest scope (take its three rules one at a
 time); **3** RHEL CAT I host/UBI responsibility (take its rules one at a time).
-Answers are to be recorded later through the owner’s review process, not by
-checking boxes or signing this draft.
+The owner has now answered questions 1–6 as recorded above; the remaining
+questions and all rule proposals still await owner decisions/reviews.

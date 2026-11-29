@@ -1,0 +1,1808 @@
+{
+  "schema": "container-hardening/applicability-worksheet",
+  "schema_version": 1,
+  "image": "reference-web-server",
+  "source": "disa-web-server-srg",
+  "release": "V4R5",
+  "sha256": "e7936ed668282a5536b1be9713fc6d69d2be3338c7728e8c2e701c5e5f64d4bd",
+  "status": "draft",
+  "rules": [
+    {
+      "group_id": "V-206350",
+      "stig_id": "SRG-APP-000001-WSR-000001",
+      "severity": "medium",
+      "title": "The web server must limit the number of allowed simultaneous session requests.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204708"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Connection/session request limits apply even without login sessions; assess worker_connections and deployment limits.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Runtime surface and request handling"
+    },
+    {
+      "group_id": "V-206351",
+      "stig_id": "SRG-APP-000001-WSR-000002",
+      "severity": "medium",
+      "title": "The web server must perform server-side session management.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204708"
+      ],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: No application session store or server-side login-session manager exists in the static anonymous configuration; revisit if sessions are added.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-206352",
+      "stig_id": "SRG-APP-000014-WSR-000006",
+      "severity": "medium",
+      "title": "The web server must use encryption strength in accordance with the categorization of data hosted by the web server when remote connections are provided.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204709"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Classify hosted data and assess encryption strength for remote connections; optional mounted TLS is not automatic compliance.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Cryptography, updates and deployment evidence"
+    },
+    {
+      "group_id": "V-206353",
+      "stig_id": "SRG-APP-000015-WSR-000014",
+      "severity": "medium",
+      "title": "The web server must use cryptography to protect the integrity of remote sessions.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204710"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Remote HTTP session integrity must be assessed for actual TLS/termination configuration.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Cryptography, updates and deployment evidence"
+    },
+    {
+      "group_id": "V-206354",
+      "stig_id": "SRG-APP-000016-WSR-000005",
+      "severity": "medium",
+      "title": "The web server must generate information to be used by external applications or entities to monitor and control remote access.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204711"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Access/error output must provide usable monitoring information to external consumers; verify the deployed log fields.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Audit production and configuration integrity"
+    },
+    {
+      "group_id": "V-206355",
+      "stig_id": "SRG-APP-000033-WSR-000169",
+      "severity": "medium",
+      "title": "The web server must enforce approved authorizations for logical access to hosted applications and resources in accordance with applicable access control policies.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204712"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Document-root access enforcement applies to served resources; assess try_files, mounts and deployment access policy.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Runtime surface and request handling"
+    },
+    {
+      "group_id": "V-206356",
+      "stig_id": "SRG-APP-000089-WSR-000047",
+      "severity": "medium",
+      "title": "The web server must generate, at a minimum, log records for system startup and shutdown, system access, and system authentication events.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204717"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Access and lifecycle logging requirements must be assessed explicitly; current request logging alone does not prove startup/shutdown coverage.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Audit production and configuration integrity"
+    },
+    {
+      "group_id": "V-206357",
+      "stig_id": "SRG-APP-000092-WSR-000055",
+      "severity": "medium",
+      "title": "The web server must initiate session logging upon start up.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204720"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Logging must start with the server; verify startup configuration and output evidence.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Audit production and configuration integrity"
+    },
+    {
+      "group_id": "V-206359",
+      "stig_id": "SRG-APP-000095-WSR-000056",
+      "severity": "medium",
+      "title": "The web server must produce log records containing sufficient information to establish what type of events occurred.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204721"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Request/error records must identify event type; verify actual formats against required events.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Audit production and configuration integrity"
+    },
+    {
+      "group_id": "V-206360",
+      "stig_id": "SRG-APP-000096-WSR-000057",
+      "severity": "medium",
+      "title": "The web server must produce log records containing sufficient information to establish when (date and time) events occurred.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204722"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Records must identify event date/time; verify emitted formats.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Audit production and configuration integrity"
+    },
+    {
+      "group_id": "V-206361",
+      "stig_id": "SRG-APP-000097-WSR-000058",
+      "severity": "medium",
+      "title": "The web server must produce log records containing sufficient information to establish where within the web server the events occurred.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204723"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Records must identify event location within the service; check fields rather than assuming combined logs suffice.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Audit production and configuration integrity"
+    },
+    {
+      "group_id": "V-206362",
+      "stig_id": "SRG-APP-000098-WSR-000059",
+      "severity": "medium",
+      "title": "The web server must produce log records containing sufficient information to establish the source of events.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204724"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Records must identify the originating source; verify client/process fields.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Audit production and configuration integrity"
+    },
+    {
+      "group_id": "V-206363",
+      "stig_id": "SRG-APP-000098-WSR-000060",
+      "severity": "medium",
+      "title": "A web server, behind a load balancer or proxy server, must produce log records containing the client IP information as the source and destination and not the load balancer or proxy IP information with each event.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204724"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Proxy/load-balancer deployments must preserve actual client IP; no exclusion is assumed without a deployment topology.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Audit production and configuration integrity"
+    },
+    {
+      "group_id": "V-206364",
+      "stig_id": "SRG-APP-000099-WSR-000061",
+      "severity": "medium",
+      "title": "The web server must produce log records that contain sufficient information to establish the outcome (success or failure) of events.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204725"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Records must state event success/failure; verify status/error output.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Audit production and configuration integrity"
+    },
+    {
+      "group_id": "V-206365",
+      "stig_id": "SRG-APP-000100-WSR-000064",
+      "severity": "medium",
+      "title": "The web server must produce log records containing sufficient information to establish the identity of any user/subject or process associated with an event.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204726"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Records must identify the relevant subject/process; anonymous clients do not waive process-identification requirements.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Audit production and configuration integrity"
+    },
+    {
+      "group_id": "V-206366",
+      "stig_id": "SRG-APP-000108-WSR-000166",
+      "severity": "medium",
+      "title": "The web server must use a logging mechanism that is configured to alert the ISSO and SA in the event of a processing failure.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204728"
+      ],
+      "decision": "other-layer",
+      "basis": "PROPOSAL: Platform collector must alert SA/ISSO on processing failure; stdout generation does not prove alert delivery.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Platform logging and clocks"
+    },
+    {
+      "group_id": "V-206367",
+      "stig_id": "SRG-APP-000116-WSR-000066",
+      "severity": "medium",
+      "title": "The web server must use the internal system clock to generate time stamps for log records.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204731"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: nginx uses the shared system clock for log timestamps; verify emitted timestamps, with synchronization inherited separately.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Audit production and configuration integrity"
+    },
+    {
+      "group_id": "V-206368",
+      "stig_id": "SRG-APP-000118-WSR-000068",
+      "severity": "medium",
+      "title": "Web server log files must only be accessible by privileged users.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204732"
+      ],
+      "decision": "other-layer",
+      "basis": "PROPOSAL: Stored log access is controlled by the platform collector/store; the image emits streams and holds no log files.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Platform logging and clocks"
+    },
+    {
+      "group_id": "V-206369",
+      "stig_id": "SRG-APP-000119-WSR-000069",
+      "severity": "medium",
+      "title": "The log information from the web server must be protected from unauthorized modification.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204733"
+      ],
+      "decision": "other-layer",
+      "basis": "PROPOSAL: Platform store must protect collected records against modification; image stream output is not protection evidence.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Platform logging and clocks"
+    },
+    {
+      "group_id": "V-206370",
+      "stig_id": "SRG-APP-000120-WSR-000070",
+      "severity": "medium",
+      "title": "The log information from the web server must be protected from unauthorized deletion.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204734"
+      ],
+      "decision": "other-layer",
+      "basis": "PROPOSAL: Platform store must protect collected records against deletion and supply retention evidence.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Platform logging and clocks"
+    },
+    {
+      "group_id": "V-206371",
+      "stig_id": "SRG-APP-000125-WSR-000071",
+      "severity": "medium",
+      "title": "The log data and records from the web server must be backed up onto a different system or media.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204738"
+      ],
+      "decision": "other-layer",
+      "basis": "PROPOSAL: Platform logging service must back up records to separate system/media and supply destination evidence.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Platform logging and clocks"
+    },
+    {
+      "group_id": "V-206372",
+      "stig_id": "SRG-APP-000131-WSR-000051",
+      "severity": "medium",
+      "title": "All web server files must be verified for their integrity (e.g., checksums and hashes) before becoming part of the production web server.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204740"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Image files must have verified integrity before deployment; assess locked digests and release verification evidence.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Audit production and configuration integrity"
+    },
+    {
+      "group_id": "V-206373",
+      "stig_id": "SRG-APP-000131-WSR-000073",
+      "severity": "medium",
+      "title": "Expansion modules must be fully reviewed, tested, and signed before they can exist on a production web server.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204740"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Assess expansion-module inventory, review/testing and signatures; absence or fixed compilation needs explicit evidence.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Audit production and configuration integrity"
+    },
+    {
+      "group_id": "V-206374",
+      "stig_id": "SRG-APP-000141-WSR-000015",
+      "severity": "medium",
+      "title": "The web server must not perform user management for hosted applications.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204743"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: The prohibition on hosted-application user management is applicable and can be evidenced by the static configuration.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Runtime surface and request handling"
+    },
+    {
+      "group_id": "V-206375",
+      "stig_id": "SRG-APP-000141-WSR-000075",
+      "severity": "medium",
+      "title": "The web server must only contain services and functions necessary for operation.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204743"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Minimal services/functionality must be checked against the assembled component inventory.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Runtime surface and request handling"
+    },
+    {
+      "group_id": "V-206376",
+      "stig_id": "SRG-APP-000141-WSR-000076",
+      "severity": "medium",
+      "title": "The web server must not be a proxy server.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204743"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: The no-proxy requirement applies; inspect compiled proxy modules and mounted configuration, not only the default try_files location.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Runtime surface and request handling"
+    },
+    {
+      "group_id": "V-206377",
+      "stig_id": "SRG-APP-000141-WSR-000077",
+      "severity": "medium",
+      "title": "The web server must provide install options to exclude the installation of documentation, sample code, example applications, and tutorials.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204743"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Image assembly must exclude documentation, samples and tutorials; verify final content rather than assuming package defaults.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Runtime surface and request handling"
+    },
+    {
+      "group_id": "V-206378",
+      "stig_id": "SRG-APP-000141-WSR-000078",
+      "severity": "medium",
+      "title": "Web server accounts not utilized by installed features (i.e., tools, utilities, specific services, etc.) must not be created and must be deleted when the web server feature is uninstalled.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204743"
+      ],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: No feature-specific login accounts are created by the assembled runtime; verify the component and account inventory.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-206379",
+      "stig_id": "SRG-APP-000141-WSR-000080",
+      "severity": "medium",
+      "title": "The web server must provide install options to exclude installation of utility programs, services, plug-ins, and modules not necessary for operation.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204743"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Image assembly must exclude unnecessary utilities/modules/services; inspect the final component inventory.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Runtime surface and request handling"
+    },
+    {
+      "group_id": "V-206380",
+      "stig_id": "SRG-APP-000141-WSR-000081",
+      "severity": "medium",
+      "title": "The web server must have Multipurpose Internet Mail Extensions (MIME) that invoke OS shell programs disabled.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204743"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Shell-invoking MIME mappings must be disabled; inspect mime.types and handler configuration.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Runtime surface and request handling"
+    },
+    {
+      "group_id": "V-206381",
+      "stig_id": "SRG-APP-000141-WSR-000082",
+      "severity": "medium",
+      "title": "The web server must allow the mappings to unused and vulnerable scripts to be removed.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204743"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Unused/vulnerable script mappings must be removable or absent; verify complete deployed handlers.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Runtime surface and request handling"
+    },
+    {
+      "group_id": "V-206382",
+      "stig_id": "SRG-APP-000141-WSR-000083",
+      "severity": "medium",
+      "title": "The web server must have resource mappings set to disable the serving of certain file types.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204743"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Disallowed file types require explicit mapping/serving policy; the default file-serving behavior is not sufficient evidence.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Runtime surface and request handling"
+    },
+    {
+      "group_id": "V-206383",
+      "stig_id": "SRG-APP-000141-WSR-000085",
+      "severity": "medium",
+      "title": "The web server must have Web Distributed Authoring (WebDAV) disabled.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204743"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: WebDAV must be disabled or absent; assess compiled modules and effective configuration.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Runtime surface and request handling"
+    },
+    {
+      "group_id": "V-206384",
+      "stig_id": "SRG-APP-000141-WSR-000086",
+      "severity": "medium",
+      "title": "The web server must protect system resources and privileged operations from hosted applications.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204743"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Privileged/system resources must be protected from any hosted execution; verify permissions and dropped privilege boundaries.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Runtime surface and request handling"
+    },
+    {
+      "group_id": "V-206385",
+      "stig_id": "SRG-APP-000141-WSR-000087",
+      "severity": "medium",
+      "title": "Users and scripts running on behalf of users must be contained to the document root or home directory tree of the web server.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204743"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Static file requests must remain within document root; verify path normalization, symlinks and mounted content.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Runtime surface and request handling"
+    },
+    {
+      "group_id": "V-206386",
+      "stig_id": "SRG-APP-000142-WSR-000089",
+      "severity": "medium",
+      "title": "The web server must be configured to use a specified IP address and port.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204744"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Explicit address and port configuration must be assessed; listen 8080 alone does not prove a specified IP binding.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Runtime surface and request handling"
+    },
+    {
+      "group_id": "V-206387",
+      "stig_id": "SRG-APP-000172-WSR-000104",
+      "severity": "high",
+      "title": "The web server must encrypt passwords during transmission.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204752",
+        "disa-application-server-srg:V-204753"
+      ],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: No password authentication or password-bearing application exchange is configured; require configuration evidence of that absence.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-206388",
+      "stig_id": "SRG-APP-000175-WSR-000095",
+      "severity": "medium",
+      "title": "The web server must perform RFC 5280-compliant certification path validation.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204754"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: PKI path-validation scope must be checked for deployed TLS/client validation; do not assume optional TLS makes all PKI absent.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Cryptography, updates and deployment evidence"
+    },
+    {
+      "group_id": "V-206389",
+      "stig_id": "SRG-APP-000176-WSR-000096",
+      "severity": "medium",
+      "title": "Only authenticated system administrators or the designated PKI Sponsor for the web server must have access to the web servers private key.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204755"
+      ],
+      "decision": "other-layer",
+      "basis": "PROPOSAL: Platform secret delivery and administrative access controls protect the mounted private key; verify image read access separately under IMG-16.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Storage, keys and deployment boundaries"
+    },
+    {
+      "group_id": "V-206390",
+      "stig_id": "SRG-APP-000179-WSR-000110",
+      "severity": "high",
+      "title": "The web server must use cryptographic modules that meet the requirements of applicable federal laws, Executive Orders, directives, policies, regulations, standards, and guidance when encrypting stored data.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204758"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Cryptographic module requirements for stored-data encryption remain assessable pending the data/storage boundary inventory and FIPS evidence.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Cryptography, updates and deployment evidence"
+    },
+    {
+      "group_id": "V-206391",
+      "stig_id": "SRG-APP-000179-WSR-000111",
+      "severity": "medium",
+      "title": "The web server must use cryptographic modules that meet the requirements of applicable federal laws, Executive Orders, directives, policies, regulations, standards, and guidance for such authentication.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204758"
+      ],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: The shipped server authenticates no users or processes; reassess cryptographic authentication separately if client authentication is enabled.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-206392",
+      "stig_id": "SRG-APP-000206-WSR-000128",
+      "severity": "medium",
+      "title": "A web server utilizing mobile code must meet DoD-defined mobile code requirements.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204760"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Served content can carry mobile code; inspect the content inventory before claiming the static server has none.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Cryptography, updates and deployment evidence"
+    },
+    {
+      "group_id": "V-206393",
+      "stig_id": "SRG-APP-000211-WSR-000030",
+      "severity": "medium",
+      "title": "Web server accounts accessing the directory tree, the shell, or other operating system functions and utilities must only be administrative accounts.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204761"
+      ],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: There are no interactive web user accounts or scripts invoking shell/OS utilities; distinguish the numeric service UID from a login account.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-206394",
+      "stig_id": "SRG-APP-000211-WSR-000031",
+      "severity": "medium",
+      "title": "Anonymous user access to the web server application directories must be prohibited.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204761"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: The check forbids anonymous modification, not anonymous reads; verify read-only serving and permissions.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Runtime surface and request handling"
+    },
+    {
+      "group_id": "V-206395",
+      "stig_id": "SRG-APP-000211-WSR-000129",
+      "severity": "medium",
+      "title": "The web server must separate the hosted applications from hosted web server management functionality.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204761"
+      ],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: There is no hosted application runtime or web management interface to separate; static file serving alone does not introduce either.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-206396",
+      "stig_id": "SRG-APP-000220-WSR-000201",
+      "severity": "medium",
+      "title": "The web server must invalidate session identifiers upon hosted application user logout or other session termination.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204763"
+      ],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: No application session identifiers or logout workflow are issued; anonymous HTTP connections are assessed separately.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-206397",
+      "stig_id": "SRG-APP-000223-WSR-000011",
+      "severity": "medium",
+      "title": "Cookies exchanged between the web server and client, such as session cookies, must have security settings that disallow cookie access outside the originating web server and hosted application.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204764",
+        "disa-application-server-srg:V-204765"
+      ],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: No application session cookies are issued by the shipped configuration; reassess if mounted configuration or content introduces cookies.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-206398",
+      "stig_id": "SRG-APP-000223-WSR-000145",
+      "severity": "medium",
+      "title": "The web server must accept only system-generated session identifiers.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204764",
+        "disa-application-server-srg:V-204765"
+      ],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: No application session identifiers are accepted or generated by the shipped static server.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-206399",
+      "stig_id": "SRG-APP-000224-WSR-000135",
+      "severity": "high",
+      "title": "The web server must generate a unique session identifier for each session using a FIPS 140-2 approved random number generator.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204766"
+      ],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: No application session identifier generator exists; this exclusion does not settle TLS/FIPS validation.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-206400",
+      "stig_id": "SRG-APP-000224-WSR-000136",
+      "severity": "medium",
+      "title": "The web server must generate unique session identifiers that cannot be reliably reproduced.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204766"
+      ],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: No application session identifiers are generated; verify mounted applications do not introduce them.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-206401",
+      "stig_id": "SRG-APP-000224-WSR-000137",
+      "severity": "medium",
+      "title": "The web server must generate a session ID long enough that it cannot be guessed through brute force.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204766"
+      ],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: No application session identifier exists to size against brute force; connection timeouts remain separate.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-206402",
+      "stig_id": "SRG-APP-000224-WSR-000138",
+      "severity": "medium",
+      "title": "The web server must generate a session ID using as much of the character set as possible to reduce the risk of brute force.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204766"
+      ],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: No application session identifier character set is selected by this image.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-206403",
+      "stig_id": "SRG-APP-000224-WSR-000139",
+      "severity": "medium",
+      "title": "The web server must generate unique session identifiers with definable entropy.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204766"
+      ],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: No application session identifier generator exists whose entropy can be assessed.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-206404",
+      "stig_id": "SRG-APP-000225-WSR-000074",
+      "severity": "medium",
+      "title": "The web server must augment re-creation to a stable and known baseline.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204742",
+        "disa-application-server-srg:V-204767",
+        "disa-application-server-srg:V-204768",
+        "disa-application-server-srg:V-204769"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Known-baseline recreation must be supported by pinned image/configuration and deployment recovery evidence.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Cryptography, updates and deployment evidence"
+    },
+    {
+      "group_id": "V-206405",
+      "stig_id": "SRG-APP-000225-WSR-000140",
+      "severity": "medium",
+      "title": "The web server must be built to fail to a known safe state if system initialization fails, shutdown fails, or aborts fail.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204742",
+        "disa-application-server-srg:V-204767",
+        "disa-application-server-srg:V-204768",
+        "disa-application-server-srg:V-204769"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Startup/shutdown/abort must fail safely; require failure-behavior evidence without inferring it from minimal configuration.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Runtime surface and request handling"
+    },
+    {
+      "group_id": "V-206406",
+      "stig_id": "SRG-APP-000225-WSR-000141",
+      "severity": "medium",
+      "title": "The web server must provide a clustering capability.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204742",
+        "disa-application-server-srg:V-204767",
+        "disa-application-server-srg:V-204768",
+        "disa-application-server-srg:V-204769"
+      ],
+      "decision": "other-layer",
+      "basis": "PROPOSAL: Platform orchestrator supplies replica/failover capability when system categorization requires clustering.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Storage, keys and deployment boundaries"
+    },
+    {
+      "group_id": "V-206407",
+      "stig_id": "SRG-APP-000231-WSR-000144",
+      "severity": "medium",
+      "title": "Information at rest must be encrypted using a DOD-accepted algorithm to protect the confidentiality and integrity of the information.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204770",
+        "disa-application-server-srg:V-204771"
+      ],
+      "decision": "other-layer",
+      "basis": "PROPOSAL: Storage layer must encrypt in-scope information at rest; require data inventory and storage evidence rather than assuming anonymous content is exempt.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Storage, keys and deployment boundaries"
+    },
+    {
+      "group_id": "V-206408",
+      "stig_id": "SRG-APP-000233-WSR-000146",
+      "severity": "medium",
+      "title": "The web server document directory must be in a separate partition from the web servers system files.",
+      "shares_cci_with": [],
+      "decision": "other-layer",
+      "basis": "PROPOSAL: Platform mount/storage layout must separate document data from system files; a directory name alone is not partition evidence.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Storage, keys and deployment boundaries"
+    },
+    {
+      "group_id": "V-206409",
+      "stig_id": "SRG-APP-000246-WSR-000149",
+      "severity": "medium",
+      "title": "The web server must restrict the ability of users to launch Denial of Service (DoS) attacks against other information systems or networks.",
+      "shares_cci_with": [],
+      "decision": "applies",
+      "basis": "PROPOSAL: Assess outgoing DoS restrictions against resource/network policy and image capabilities; no benign-server exemption is assumed.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Runtime surface and request handling"
+    },
+    {
+      "group_id": "V-206410",
+      "stig_id": "SRG-APP-000251-WSR-000157",
+      "severity": "medium",
+      "title": "The web server must limit the character set used for data entry.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204772"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Request data character-set handling applies; verify parser/normalization policy rather than claiming no input exists.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Runtime surface and request handling"
+    },
+    {
+      "group_id": "V-206411",
+      "stig_id": "SRG-APP-000266-WSR-000142",
+      "severity": "medium",
+      "title": "The web server must display a default hosted application web page, not a directory listing, when a requested web page cannot be found.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204773",
+        "disa-application-server-srg:V-204774"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Missing pages must avoid directory listings and meet default-page behavior; try_files returning 404 requires assessment against this rule.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Runtime surface and request handling"
+    },
+    {
+      "group_id": "V-206412",
+      "stig_id": "SRG-APP-000266-WSR-000159",
+      "severity": "medium",
+      "title": "Warning and error messages displayed to clients must be modified to minimize the identity of the web server, patches, loaded modules, and directory paths.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204773",
+        "disa-application-server-srg:V-204774"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Client errors must avoid leaking server/module/path details; server_tokens off alone is partial evidence.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Runtime surface and request handling"
+    },
+    {
+      "group_id": "V-206413",
+      "stig_id": "SRG-APP-000266-WSR-000160",
+      "severity": "medium",
+      "title": "Debugging and trace information used to diagnose the web server must be disabled.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204773",
+        "disa-application-server-srg:V-204774"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Debug/trace output must be disabled in the effective deployed configuration.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Runtime surface and request handling"
+    },
+    {
+      "group_id": "V-206414",
+      "stig_id": "SRG-APP-000295-WSR-000012",
+      "severity": "medium",
+      "title": "The web server must set an absolute session timeout value of eight hours or less.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204777"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Conservatively assess maximum session/connection duration of eight hours; no-login scope alone does not resolve this wording.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Runtime surface and request handling"
+    },
+    {
+      "group_id": "V-206415",
+      "stig_id": "SRG-APP-000295-WSR-000134",
+      "severity": "medium",
+      "title": "The web server must set an inactive timeout for sessions.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204777"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Inactivity timeouts require risk-tier settings; the shipped configuration has no explicit keepalive timeout evidence.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Runtime surface and request handling"
+    },
+    {
+      "group_id": "V-206416",
+      "stig_id": "SRG-APP-000315-WSR-000003",
+      "severity": "medium",
+      "title": "Remote access to the web server must follow access policy or work in conjunction with enterprise tools designed to enforce policy requirements.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204782"
+      ],
+      "decision": "other-layer",
+      "basis": "PROPOSAL: Platform ingress/enterprise access controls enforce remote-access policy; require deployed policy evidence.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Storage, keys and deployment boundaries"
+    },
+    {
+      "group_id": "V-206417",
+      "stig_id": "SRG-APP-000315-WSR-000004",
+      "severity": "medium",
+      "title": "The web server must restrict inbound connections from nonsecure zones.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204782"
+      ],
+      "decision": "other-layer",
+      "basis": "PROPOSAL: Platform network policy/firewall restricts inbound nonsecure zones; require actual deployment boundary evidence.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Storage, keys and deployment boundaries"
+    },
+    {
+      "group_id": "V-206418",
+      "stig_id": "SRG-APP-000316-WSR-000170",
+      "severity": "medium",
+      "title": "The web server must provide the capability to immediately disconnect or disable remote access to the hosted applications.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204783"
+      ],
+      "decision": "other-layer",
+      "basis": "PROPOSAL: Platform ingress/orchestrator can disconnect remote access to served content; require an operational procedure and evidence.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Storage, keys and deployment boundaries"
+    },
+    {
+      "group_id": "V-206419",
+      "stig_id": "SRG-APP-000340-WSR-000029",
+      "severity": "medium",
+      "title": "Non-privileged accounts on the hosting system must only access web server security-relevant information and functions through a distinct administrative account.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204784"
+      ],
+      "decision": "other-layer",
+      "basis": "PROPOSAL: Host/platform controls distinct administrative identities for security information; this runtime has no local administration endpoint.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Storage, keys and deployment boundaries"
+    },
+    {
+      "group_id": "V-206421",
+      "stig_id": "SRG-APP-000357-WSR-000150",
+      "severity": "medium",
+      "title": "The web server must use a logging mechanism that is configured to allocate log record storage capacity large enough to accommodate the logging requirements of the web server.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204788"
+      ],
+      "decision": "other-layer",
+      "basis": "PROPOSAL: Platform collector/store owns log capacity sizing against documented logging requirements.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Platform logging and clocks"
+    },
+    {
+      "group_id": "V-206422",
+      "stig_id": "SRG-APP-000358-WSR-000063",
+      "severity": "medium",
+      "title": "The web server must not impede the ability to write specified log record content to an audit log server.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204789",
+        "disa-application-server-srg:V-204833"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Image stream logging must permit forwarding required content to the audit server; verify collector compatibility.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Audit production and configuration integrity"
+    },
+    {
+      "group_id": "V-206423",
+      "stig_id": "SRG-APP-000358-WSR-000163",
+      "severity": "medium",
+      "title": "The web server must be configurable to integrate with an organizations security infrastructure.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204789",
+        "disa-application-server-srg:V-204833"
+      ],
+      "decision": "other-layer",
+      "basis": "PROPOSAL: Platform owner integrates the deployed service with organizational security infrastructure and documents the connections.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Storage, keys and deployment boundaries"
+    },
+    {
+      "group_id": "V-206424",
+      "stig_id": "SRG-APP-000359-WSR-000065",
+      "severity": "medium",
+      "title": "The web server must use a logging mechanism that is configured to provide a warning to the ISSO and SA when allocated record storage volume reaches 75% of maximum log record storage capacity.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204790"
+      ],
+      "decision": "other-layer",
+      "basis": "PROPOSAL: Platform log store must alert SA/ISSO at the 75-percent threshold; require configuration and alert evidence.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Platform logging and clocks"
+    },
+    {
+      "group_id": "V-206425",
+      "stig_id": "SRG-APP-000374-WSR-000172",
+      "severity": "medium",
+      "title": "The web server must generate log records that can be mapped to Coordinated Universal Time (UTC) or Greenwich Mean Time (GMT).",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204794"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Timestamp format must map to UTC/GMT; verify offsets or UTC output rather than presuming host zone.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Audit production and configuration integrity"
+    },
+    {
+      "group_id": "V-206426",
+      "stig_id": "SRG-APP-000375-WSR-000171",
+      "severity": "medium",
+      "title": "The web server must record time stamps for log records to a minimum granularity of one second.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204795"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Timestamp precision must reach at least one second; verify emitted record granularity.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Audit production and configuration integrity"
+    },
+    {
+      "group_id": "V-206427",
+      "stig_id": "SRG-APP-000380-WSR-000072",
+      "severity": "medium",
+      "title": "The web server application, libraries, and configuration files must only be accessible to privileged users.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204796"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Image libraries/configuration must resist unauthorized access/change; assess read access versus runtime execution needs explicitly.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Audit production and configuration integrity"
+    },
+    {
+      "group_id": "V-206428",
+      "stig_id": "SRG-APP-000383-WSR-000175",
+      "severity": "medium",
+      "title": "The web server must prohibit or restrict the use of nonsecure or unnecessary ports, protocols, modules, and/or services.",
+      "shares_cci_with": [],
+      "decision": "applies",
+      "basis": "PROPOSAL: Assess unnecessary/insecure protocols, ports and modules against deployed policy; HTTP 8080 is not automatically acceptable.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Runtime surface and request handling"
+    },
+    {
+      "group_id": "V-206430",
+      "stig_id": "SRG-APP-000427-WSR-000186",
+      "severity": "medium",
+      "title": "The web server must only accept client certificates (user and machine) issued by DOD PKI or DOD-approved PKI Certificate Authorities (CAs).",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204811"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: If deployed client-certificate validation is used, approved issuers must be enforced; retain conservative scope until deployed PKI is inventoried.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Cryptography, updates and deployment evidence"
+    },
+    {
+      "group_id": "V-206431",
+      "stig_id": "SRG-APP-000429-WSR-000113",
+      "severity": "high",
+      "title": "The web server must encrypt user identifiers and passwords.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204813"
+      ],
+      "decision": "other-layer",
+      "basis": "PROPOSAL: Owner assigns stored-user-identifier/password protection to storage/keystore; require a data/secret inventory and assess the rule's explicit no-user-manager NA condition separately.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Storage, keys and deployment boundaries"
+    },
+    {
+      "group_id": "V-206432",
+      "stig_id": "SRG-APP-000435-WSR-000147",
+      "severity": "medium",
+      "title": "The web server must be protected from being stopped by a non-privileged user.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204814",
+        "disa-application-server-srg:V-204815"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Nonprivileged users must not stop the service; assess process identity, signal access and platform management controls together.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Runtime surface and request handling"
+    },
+    {
+      "group_id": "V-206433",
+      "stig_id": "SRG-APP-000435-WSR-000148",
+      "severity": "medium",
+      "title": "The web server must be tuned to handle the operational requirements of the hosted application.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204814",
+        "disa-application-server-srg:V-204815"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Worker/resource settings must match documented workload requirements; auto workers and fixed connections are not capacity evidence.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Runtime surface and request handling"
+    },
+    {
+      "group_id": "V-206434",
+      "stig_id": "SRG-APP-000439-WSR-000151",
+      "severity": "high",
+      "title": "The web server must employ cryptographic mechanisms (TLS/DTLS/SSL) preventing the unauthorized disclosure of information during transmission.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204816",
+        "disa-application-server-srg:V-204817"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Assess actual transmission protection and termination boundaries; TLS mount capability is not deployed encryption evidence.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Cryptography, updates and deployment evidence"
+    },
+    {
+      "group_id": "V-206435",
+      "stig_id": "SRG-APP-000439-WSR-000152",
+      "severity": "medium",
+      "title": "Web server session IDs must be sent to the client using SSL/TLS.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204816",
+        "disa-application-server-srg:V-204817"
+      ],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: No application session IDs are sent to clients; assess ordinary transmission TLS separately.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-206436",
+      "stig_id": "SRG-APP-000439-WSR-000153",
+      "severity": "medium",
+      "title": "Web server cookies, such as session cookies, sent to the client using SSL/TLS must not be compressed.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204816",
+        "disa-application-server-srg:V-204817"
+      ],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: No session cookies are issued or compressed by the shipped server.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-206437",
+      "stig_id": "SRG-APP-000439-WSR-000154",
+      "severity": "medium",
+      "title": "Cookies exchanged between the web server and the client, such as session cookies, must have cookie properties set to prohibit client-side scripts from reading the cookie data.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204816",
+        "disa-application-server-srg:V-204817"
+      ],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: No application cookies are issued with client-script access; revisit if deployment content/configuration adds them.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-206438",
+      "stig_id": "SRG-APP-000439-WSR-000155",
+      "severity": "medium",
+      "title": "Cookies exchanged between the web server and the client, such as session cookies, must have cookie properties set to force the encryption of cookies.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204816",
+        "disa-application-server-srg:V-204817"
+      ],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: No application cookies are issued whose Secure property could be configured.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-206439",
+      "stig_id": "SRG-APP-000439-WSR-000156",
+      "severity": "medium",
+      "title": "A web server must maintain the confidentiality of controlled information during transmission through the use of an approved TLS version.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204816",
+        "disa-application-server-srg:V-204817"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Controlled-information classification and approved TLS use require a deployment assessment; cleartext default is not a waiver.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Cryptography, updates and deployment evidence"
+    },
+    {
+      "group_id": "V-206440",
+      "stig_id": "SRG-APP-000439-WSR-000188",
+      "severity": "medium",
+      "title": "The web server must remove all export ciphers to protect the confidentiality and integrity of transmitted information.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204816",
+        "disa-application-server-srg:V-204817"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Export ciphers must be absent from the effective crypto configuration; verify the selected TLS configuration.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Cryptography, updates and deployment evidence"
+    },
+    {
+      "group_id": "V-206441",
+      "stig_id": "SRG-APP-000441-WSR-000181",
+      "severity": "medium",
+      "title": "The web server must maintain the confidentiality and integrity of information during preparation for transmission.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204819"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Information confidentiality/integrity during preparation for transmission needs explicit image/TLS boundary evidence.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Cryptography, updates and deployment evidence"
+    },
+    {
+      "group_id": "V-206442",
+      "stig_id": "SRG-APP-000442-WSR-000182",
+      "severity": "medium",
+      "title": "The web server must maintain the confidentiality and integrity of information during reception.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204820"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Information confidentiality/integrity during reception needs explicit image/TLS boundary evidence.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Cryptography, updates and deployment evidence"
+    },
+    {
+      "group_id": "V-206443",
+      "stig_id": "SRG-APP-000456-WSR-000187",
+      "severity": "medium",
+      "title": "The web server must install security-relevant software updates within 30 days unless the time period is directed by an authoritative source (e.g., IAVM, CTOs, DTMs, STIGs).",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204823"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Installation within 30 days needs build, release and running-digest/rollout dates; checking or publishing alone is insufficient.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Cryptography, updates and deployment evidence"
+    },
+    {
+      "group_id": "V-206444",
+      "stig_id": "SRG-APP-000516-WSR-000079",
+      "severity": "medium",
+      "title": "All accounts installed with the web server software and tools must have passwords assigned and default passwords changed.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204834",
+        "disa-application-server-srg:V-278959",
+        "disa-application-server-srg:V-278960",
+        "disa-application-server-srg:V-278961",
+        "disa-application-server-srg:V-278962",
+        "disa-application-server-srg:V-278963",
+        "disa-application-server-srg:V-278964",
+        "disa-application-server-srg:V-278965",
+        "disa-application-server-srg:V-278966"
+      ],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: No web-software login accounts or default passwords are installed; verify the assembled account/authenticator inventory.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-206445",
+      "stig_id": "SRG-APP-000516-WSR-000174",
+      "severity": "medium",
+      "title": "The web server must be configured in accordance with the security configuration settings based on DoD security configuration or implementation guidance, including STIGs, NSA configuration guides, CTOs, and DTMs.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204834",
+        "disa-application-server-srg:V-278959",
+        "disa-application-server-srg:V-278960",
+        "disa-application-server-srg:V-278961",
+        "disa-application-server-srg:V-278962",
+        "disa-application-server-srg:V-278963",
+        "disa-application-server-srg:V-278964",
+        "disa-application-server-srg:V-278965",
+        "disa-application-server-srg:V-278966"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Assess effective configuration against applicable security guidance; no completed SCAP selection is implied.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Cryptography, updates and deployment evidence"
+    },
+    {
+      "group_id": "V-239371",
+      "stig_id": "SRG-APP-000416-WSR-000118",
+      "severity": "medium",
+      "title": "The web server must implement required cryptographic protections using cryptographic modules complying with applicable federal laws, Executive Orders, directives, policies, regulations, standards, and guidance when encrypting data that must be compartmentalized.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204831",
+        "disa-application-server-srg:V-204832",
+        "disa-application-server-srg:V-240925"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Compartmentalized-data crypto scope remains open until data classification and module evidence are known; do not invent an exclusion.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Cryptography, updates and deployment evidence"
+    },
+    {
+      "group_id": "V-264337",
+      "stig_id": "SRG-APP-000700-WSR-000100",
+      "severity": "medium",
+      "title": "The web server must disable accounts when the accounts have expired.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204750"
+      ],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: No expiring application accounts exist in this anonymous server; require absent-authentication evidence.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-264338",
+      "stig_id": "SRG-APP-000705-WSR-000110",
+      "severity": "medium",
+      "title": "The web server must disable accounts when the accounts are no longer associated to a user.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-263549"
+      ],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: No user-associated application accounts exist to disable; the platform manages the runtime identity.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-264339",
+      "stig_id": "SRG-APP-000745-WSR-000120",
+      "severity": "medium",
+      "title": "The web server must implement the capability to centrally review and analyze audit records from multiple components within the system.",
+      "shares_cci_with": [],
+      "decision": "other-layer",
+      "basis": "PROPOSAL: Platform SIEM/collector performs central multi-component audit review and analysis; require that integration evidence.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Platform logging and clocks"
+    },
+    {
+      "group_id": "V-264340",
+      "stig_id": "SRG-APP-000795-WSR-000130",
+      "severity": "medium",
+      "title": "The web server must alert organization-defined personnel or roles upon detection of unauthorized access, modification, or deletion of audit information.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-263550"
+      ],
+      "decision": "other-layer",
+      "basis": "PROPOSAL: Platform audit store/monitor must detect and alert on unauthorized audit access/modification/deletion.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Platform logging and clocks"
+    },
+    {
+      "group_id": "V-264341",
+      "stig_id": "SRG-APP-000805-WSR-000140",
+      "severity": "medium",
+      "title": "The web server must automatically generate audit records of the enforcement actions.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204797"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Configuration enforcement actions require audit evidence; do not equate ordinary request logs with configuration-change auditing.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Audit production and configuration integrity"
+    },
+    {
+      "group_id": "V-264342",
+      "stig_id": "SRG-APP-000815-WSR-000160",
+      "severity": "medium",
+      "title": "The web server must require users to be individually authenticated before granting access to the shared accounts or resources.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204748"
+      ],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: No shared application account or authenticated shared resource is configured; revisit any mounted authentication setup.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-264343",
+      "stig_id": "SRG-APP-000820-WSR-000170",
+      "severity": "medium",
+      "title": "The web server must implement multifactor authentication for local; network; and/or remote access to privileged accounts; and/or nonprivileged accounts such that one of the factors is provided by a device separate from the system gaining access.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-263551"
+      ],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: No local, network or remote application logon exists for MFA; platform administration is separately assessed.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-264344",
+      "stig_id": "SRG-APP-000825-WSR-000180",
+      "severity": "medium",
+      "title": "The web server must implement multifactor authentication for local; network; and/or remote access to privileged accounts; and/or nonprivileged accounts such that the device meets organization-defined strength of mechanism requirements.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-263552"
+      ],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: No application MFA device is used because the image has no user authentication function.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-264345",
+      "stig_id": "SRG-APP-000830-WSR-000190",
+      "severity": "medium",
+      "title": "The web server must, for password-based authentication, maintain a list of commonly used, expected, or compromised passwords on an organization-defined frequency.",
+      "shares_cci_with": [],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: No password-based authentication exists, so no compromised-password list is maintained here.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-264346",
+      "stig_id": "SRG-APP-000835-WSR-000200",
+      "severity": "medium",
+      "title": "The web server must, for password-based authentication, update the list of passwords on an organization-defined frequency.",
+      "shares_cci_with": [],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: No password-based authentication exists, so no password-list refresh function is present.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-264347",
+      "stig_id": "SRG-APP-000840-WSR-000210",
+      "severity": "medium",
+      "title": "The web server must, for password-based authentication, update the list of passwords when organizational passwords are suspected to have been compromised directly or indirectly.",
+      "shares_cci_with": [],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: No password-based authentication exists, so no organizational password list is consumed here.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-264348",
+      "stig_id": "SRG-APP-000845-WSR-000220",
+      "severity": "medium",
+      "title": "The web server must, for password-based authentication, verify when users create or update passwords, that the passwords are not found on the list of commonly-used, expected, or compromised passwords in IA-5 (1) (a).",
+      "shares_cci_with": [],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: No password creation or update workflow exists against which to check a password list.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-264349",
+      "stig_id": "SRG-APP-000850-WSR-000230",
+      "severity": "medium",
+      "title": "The web server must, for password-based authentication, store passwords using an approved salted key derivation function, preferably using a keyed hash.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204751"
+      ],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: No application password store exists requiring a salted key derivation function.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-264350",
+      "stig_id": "SRG-APP-000855-WSR-000240",
+      "severity": "medium",
+      "title": "The web server must, for password-based authentication, require immediate selection of a new password upon account recovery.",
+      "shares_cci_with": [],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: No password recovery workflow exists requiring immediate password replacement.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-264351",
+      "stig_id": "SRG-APP-000860-WSR-000250",
+      "severity": "medium",
+      "title": "The web server must, for password-based authentication, allow user selection of long passwords and passphrases, including spaces and all printable characters.",
+      "shares_cci_with": [],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: No password selection workflow exists; this does not constrain platform identity policy.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-264352",
+      "stig_id": "SRG-APP-000865-WSR-000260",
+      "severity": "medium",
+      "title": "The web server must, for password-based authentication, employ automated tools to assist the user in selecting strong password authenticators.",
+      "shares_cci_with": [],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: No password selection workflow exists in which to provide strength-assistance tools.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-264353",
+      "stig_id": "SRG-APP-000870-WSR-000270",
+      "severity": "medium",
+      "title": "The web server must, for password-based authentication, enforce organization-defined composition and complexity rules.",
+      "shares_cci_with": [],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: No password authenticator is created here to enforce composition rules.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-264354",
+      "stig_id": "SRG-APP-000875-WSR-000280",
+      "severity": "medium",
+      "title": "The web server must, for public key-based authentication, implement a local cache of revocation data to support path discovery and validation.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204805"
+      ],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: No public-key user-authentication/path-discovery function is configured; revisit if client-certificate authentication is enabled.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-264355",
+      "stig_id": "SRG-APP-000880-WSR-000290",
+      "severity": "medium",
+      "title": "The web server must protect nonlocal maintenance sessions by separating the maintenance session from other network sessions with the system by logically separated communications paths.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-263553"
+      ],
+      "decision": "other-layer",
+      "basis": "PROPOSAL: Platform controls separated nonlocal maintenance paths; no remote maintenance endpoint exists inside the image.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Storage, keys and deployment boundaries"
+    },
+    {
+      "group_id": "V-264356",
+      "stig_id": "SRG-APP-000910-WSR-000300",
+      "severity": "medium",
+      "title": "The web server must include only approved trust anchors in trust stores or certificate stores managed by the organization.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-263554"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Mounted or shipped trust anchors must be inventoried and approved; optional TLS support does not establish the active trust store.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Cryptography, updates and deployment evidence"
+    },
+    {
+      "group_id": "V-264357",
+      "stig_id": "SRG-APP-000915-WSR-000310",
+      "severity": "medium",
+      "title": "The web server must provide protected storage for cryptographic keys with organization-defined safeguards and/or hardware protected key store.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-263555"
+      ],
+      "decision": "other-layer",
+      "basis": "PROPOSAL: Platform secret/keystore service supplies protected key storage with documented safeguards; mounted-key permissions remain an image/deployment check.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Storage, keys and deployment boundaries"
+    },
+    {
+      "group_id": "V-264358",
+      "stig_id": "SRG-APP-000920-WSR-000320",
+      "severity": "medium",
+      "title": "The web server must synchronize system clocks within and between systems or system components.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-263556"
+      ],
+      "decision": "other-layer",
+      "basis": "PROPOSAL: Host/platform synchronizes the clock shared by containers; require its time-service evidence.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Platform logging and clocks"
+    },
+    {
+      "group_id": "V-264359",
+      "stig_id": "SRG-APP-000925-WSR-000330",
+      "severity": "medium",
+      "title": "The web server must compare the internal system clocks on an organization-defined frequency with organization-defined authoritative time source.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204792"
+      ],
+      "decision": "other-layer",
+      "basis": "PROPOSAL: Host/platform compares its shared clock with authoritative time sources at the defined frequency.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Platform logging and clocks"
+    },
+    {
+      "group_id": "V-264360",
+      "stig_id": "SRG-APP-000219-WSR-000190",
+      "severity": "medium",
+      "title": "The web server must restrict a consistent inbound source IP for the entire management session.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204762"
+      ],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: No web management session exists whose inbound IP can be bound; platform administration remains separate.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-264361",
+      "stig_id": "SRG-APP-000219-WSR-000191",
+      "severity": "medium",
+      "title": "The web server must restrict a consistent inbound source IP for the entire user session.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204762"
+      ],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: No authenticated user session exists whose inbound IP can be bound; HTTP connection security is still assessed.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-264362",
+      "stig_id": "SRG-APP-000439-WSR-000192",
+      "severity": "medium",
+      "title": "The web server must use HTTP/2, at a minimum.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204816",
+        "disa-application-server-srg:V-204817"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: HTTP/2 is required; inspect compiled support and effective listeners without assuming plain HTTP/8080 meets it.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Runtime surface and request handling"
+    },
+    {
+      "group_id": "V-264363",
+      "stig_id": "SRG-APP-000439-WSR-000193",
+      "severity": "medium",
+      "title": "The web server must disable HTTP/1.x downgrading.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204816",
+        "disa-application-server-srg:V-204817"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: HTTP/1.x downgrading must be disabled; current configuration needs protocol evidence and may have a gap.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Runtime surface and request handling"
+    },
+    {
+      "group_id": "V-264364",
+      "stig_id": "SRG-APP-000251-WSR-000194",
+      "severity": "medium",
+      "title": "The web server must interpret and normalize ambiguous HTTP requests or terminate the TCP connection.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204772"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Ambiguous requests must be normalized or connections terminated; require nginx parser/runtime evidence.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Runtime surface and request handling"
+    },
+    {
+      "group_id": "V-264365",
+      "stig_id": "SRG-APP-000251-WSR-000195",
+      "severity": "medium",
+      "title": "The web server must terminate the connection if server-level exceptions are triggered when handling requests to prevent HTTP request smuggling attacks.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204772"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Server exceptions must terminate connections to prevent smuggling; require protocol/error-path evidence.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Runtime surface and request handling"
+    },
+    {
+      "group_id": "V-264366",
+      "stig_id": "SRG-APP-000439-WSR-000196",
+      "severity": "medium",
+      "title": "The web server must only use forward proxies that route HTTP/2 requests upstream.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204816",
+        "disa-application-server-srg:V-204817"
+      ],
+      "decision": "not-applicable",
+      "basis": "PROPOSAL: No forward proxy is configured in the shipped static-server deployment; the rule explicitly permits NA when no forward proxy is used.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Absent authentication and user sessions"
+    },
+    {
+      "group_id": "V-279028",
+      "stig_id": "SRG-APP-000334-WSR-000024",
+      "severity": "medium",
+      "title": "The web server must uniquely identify and authenticate source by organization, system, application, and/or individual for information transfer.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-204834",
+        "disa-application-server-srg:V-278959",
+        "disa-application-server-srg:V-278960",
+        "disa-application-server-srg:V-278961",
+        "disa-application-server-srg:V-278962",
+        "disa-application-server-srg:V-278963",
+        "disa-application-server-srg:V-278964",
+        "disa-application-server-srg:V-278965",
+        "disa-application-server-srg:V-278966"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Source authentication is expressly required; anonymous service presents an unresolved requirement, not an automatic NA.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Runtime surface and request handling"
+    },
+    {
+      "group_id": "V-279029",
+      "stig_id": "SRG-APP-001035-WSR-000340",
+      "severity": "high",
+      "title": "The web server must be a version supported by the vendor.",
+      "shares_cci_with": [
+        "disa-application-server-srg:V-278967"
+      ],
+      "decision": "applies",
+      "basis": "PROPOSAL: Assess every relevant component against its inventory and vendor support lifecycle; source adoption is not support evidence.",
+      "covered_by": [],
+      "proposal_status": "proposed",
+      "proposal_theme": "Cryptography, updates and deployment evidence"
+    }
+  ],
+  "note": "DRAFT PROPOSALS ONLY for owner batch review; no row is reviewed, approved, or evidence of compliance; profile determinations remain unchanged."
+}
