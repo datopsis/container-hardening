@@ -48,41 +48,45 @@ assertions, or review metadata to make this worksheet pass.
 V-204833 was promoted from CAT II to CAT I. It requires real-time off-loading for interconnected systems and weekly off-loading for standalone systems. An image emitting logs to stdout does not prove that its platform collects and transfers them; the application assessment and platform handoff must agree.
 
 **Recorded state:** V4R6 has 137 rules; PLT-09 already records the priority. The reference profile records Application Server `applies: false`, with both review fields null. AU-4(1) remains a platform handoff.
+
 | Group ID / exact rule ID | CCI → current control join | Current severity |
 | --- | --- | --- |
 | [V-204833](../srg/application-server-srg/rules/V-204833.md) / `SV-204833r1265166_rule` | CCI-001851 → AU-4 (1) | high |
 
 **Options and consequences:**
 
-1. Keep the application-server exclusion only after rule-level comparison: retain the profile value and add off-loading evidence to the PLT-09 handoff; F5 remain pending question 4.
+1. Keep the application-server exclusion only after rule-level comparison: retain the profile value and add off-loading evidence to the PLT-09 handoff; F5 remain pending question 5.
 2. If the application runtime actually meets this scope, later set that profile entry’s `applies` and `basis` from a completed worksheet and document the collection/transfer service. F5 still need both genuine applicability reviews.
 3. Defer for missing collector evidence: record an evidence request in the package; F5 stay red.
 
 **Recommendation (not a review):** Ask first who operates the collector and what proves the transfer interval. Retain the ownership boundary; do not treat IMG-19 output as off-loading evidence.
 
-## 2. CAT I: Web Server password and stored-information protection
+## 2. CAT I: Web Server password, storage and supported software
 
-V-206387 and V-206431 need CAT I attention in the new Web Server assessment. The former concerns encrypted password representations; the latter protects information at rest. Anonymous service may remove a password store, but it does not prove that every mounted secret or served dataset is outside encryption scope.
+V-206387 and V-206431 need CAT I attention in the new Web Server assessment. The former concerns encrypted password representations; the latter protects information at rest. Anonymous service may remove a password store, but it does not prove that every mounted secret or served dataset is outside encryption scope. New CAT I V-279029 also requires supported components; IMG-01/IMG-29 are relevant image evidence, not proof for every deployed component.
 
 **Recorded state:** Web Server V4R5 records `applies: true`, unreviewed. IA-5(1) is `not-applicable` in the reference decisions; SC-28(1) is `deployment-configured` in the baseline. Neither is newly reviewed.
+
 | Group ID / exact rule ID | CCI → current control join | Current severity |
 | --- | --- | --- |
 | [V-206387](../srg/web-server-srg/rules/V-206387.md) / `SV-206387r1207727_rule` | CCI-000197 → IA-5 (1) (c) | high |
 | [V-206431](../srg/web-server-srg/rules/V-206431.md) / `SV-206431r1022705_rule` | CCI-002476 → SC-28 (1) | high |
+| [V-279029](../srg/web-server-srg/rules/V-279029.md) / `SV-279029r1138083_rule` | CCI-003376 → SA-22 a | high |
 
 **Options and consequences:**
 
-1. Retain no-password scope for V-206387 with evidence of absent authentication; assign V-206431 to the actual storage/keystore layer with evidence in a new Web Server rule worksheet. No F5 change.
+1. Retain no-password scope for V-206387 with evidence of absent authentication; assign V-206431 to the actual storage/keystore layer with evidence in a new Web Server rule worksheet; assess V-279029 against the component inventory and support lifecycle. No F5 change.
 2. If passwords or protected data are present, mark the affected worksheet rows `applies`, then specify image configuration and platform encryption evidence; amend affected control statements later. No F5 change until both source reviews.
-3. Defer these two rows for a data/secret inventory; the worksheet remains incomplete and F5 remain red.
+3. Defer these three rows for a data/secret inventory; the worksheet remains incomplete and F5 remain red.
 
-**Recommendation (not a review):** Review these separately before lower-severity Web Server additions. Require a data inventory for at-rest protection, not a blanket inference from anonymous HTTP.
+**Recommendation (not a review):** Review these three rules separately before lower-severity Web Server additions. Require a data inventory for at-rest protection, not a blanket inference from anonymous HTTP.
 
 ## 3. CAT I: RHEL host crypto, tunnels, and UBI boundary
 
 Eight host requirements move from CAT II to CAT I, and V-288833 adds a CAT I OpenSSL configuration rule. SSH services, tunnels, system crypto policy and DNS encryption primarily belong to the host. A UBI-based image can still contain cryptographic libraries, so host exclusion cannot settle its own crypto behavior.
 
 **Recorded state:** RHEL V2R10 is adopted and rendered (445 rules), as host reference only. No image criterion or origination changed; there is no completed host/UBI assessment.
+
 | Group ID / exact rule ID | CCI → current control join | Current severity |
 | --- | --- | --- |
 | [V-257989](../srg/red-hat-enterprise-linux-9-stig/rules/V-257989.md) / `SV-257989r1268237_rule` | CCI-001453 → AC-17 (2) | high |
@@ -103,7 +107,32 @@ Eight host requirements move from CAT II to CAT I, and V-288833 adds a CAT I Ope
 
 **Recommendation (not a review):** Use a host/UBI matrix, starting with these nine CAT I rules. Separate package presence, effective policy, and module validation evidence.
 
-## 4. Application Server V4R6 applicability re-review
+## 4. CAT I-linked FIPS position: IA-7, SC-13 and images protecting CUI
+
+GPOS V-203649 now discusses only FIPS 140-3, while Application Server V-204758 still names FIPS 140-2. A cipher name, TLS handshake or configuration flag does not establish validated-module use in its allowed environment. Images performing their own CUI encryption need a position distinct from the platform secret store.
+
+**Recorded state:** Baseline IA-7 and SC-13 remain `research-required`; reference IA-7 is `not-applicable`, SC-13 `research-required`, both unreviewed. No FIPS claim exists. SC-13’s relevant RHEL CCI is CCI-002450 (question 3).
+
+| Group ID / exact rule ID | CCI → current control join | Current severity |
+| --- | --- | --- |
+| [V-204758](../srg/application-server-srg/rules/V-204758.md) / `SV-204758r1265176_rule` | CCI-000803 → IA-7 | high |
+
+**Options and consequences:**
+
+1. Keep SC-13 unresolved and reconsider IA-7’s rationale pending a module/version/environment evidence inventory; later amend `decisions.json` rationale/statement if directed. No F5 change.
+2. Require validated image cryptography for the applicable CUI use case; later amend `docs/standard/criteria.md`, related determinations and package evidence only after documenting the validation boundary. No F5 automatically clears.
+3. Use a documented platform encryption boundary if the image does not perform the protected function; update package/control handoffs based on actual deployment evidence. No F5 change.
+
+**Recommendation (not a review):** Keep the FIPS claim open until validation evidence exists. Reassess IA-7 independently; absence of a claim is not by itself proof of inapplicability.
+
+GPOS counterpart:
+
+
+| Group ID / exact rule ID | CCI → current control join | Current severity |
+| --- | --- | --- |
+| [V-203649](../srg/general-purpose-operating-system-srg/rules/V-203649.md) / `SV-203649r1268232_rule` | CCI-000803 → IA-7 | medium |
+
+## 5. Application Server V4R6 applicability re-review
 
 The old review did not cover the newly pinned guide digest. Counts and a repin are mechanical; a fresh review must decide whether each rule fits an HTTP-only image, another layer, or an exact Web Server requirement sharing a CCI. The logging and crypto CAT I rules make a blanket exclusion unsafe.
 
@@ -111,27 +140,28 @@ The old review did not cover the newly pinned guide digest. Counts and a repin a
 
 **Options and consequences:**
 
-1. After owner reassessment, retain `applies: false` only if all 137 worksheet rows justify exclusion, other-layer or exact `covered_by` references; later cite that worksheet in profile `evidence`/`basis`. Its review removes only this entry’s errors; F5 still await question 5.
+1. After owner reassessment, retain `applies: false` only if all 137 worksheet rows justify exclusion, other-layer or exact `covered_by` references; later cite that worksheet in profile `evidence`/`basis`. Its review removes only this entry’s errors; F5 still await question 6.
 2. If any worksheet row is `applies`, later update profile `applies: true`, `basis` and `evidence`, and reassess affected requirements. A correct amended determination plus both real reviews can clear F5; it does not satisfy the rules.
 3. Keep the present entry unreviewed while generating and deciding the worksheet. F5 remain red.
 
 **Recommendation (not a review):** Generate a fresh draft with `python3 scripts/worksheets.py applicability new --source disa-application-server-srg --image reference-web-server --also disa-web-server-srg --out examples/reference-web-server/applicability/application-server-v4r6.json`. Decide each row; a shared CCI is only a suggestion, not proof of equivalent scope.
 
-## 5. Web Server V4R5 applicability re-review and Group-ID migration
+## 6. Web Server V4R5 applicability re-review and Group-ID migration
 
-The image serves HTTP, so the source remains a strong functional fit. The new release has 126 rules versus 102: seven HTTP/session rekeys, 25 other additions and one unrelated removal. Rule decisions must follow Group IDs and actual behavior; a source-level yes does not assess every obligation.
+The image serves HTTP, so the source remains a strong functional fit. The new release has 126 rules versus 102: seven HTTP/session rekeys, 25 other additions and one unrelated removal. V-206372/V-206373 already join CCI-003992 to CM-14, repairing the former CCI-001749 mapping; that mechanical repair does not assess applicability. Rule decisions must follow Group IDs and actual behavior; a source-level yes does not assess every obligation.
 
 **Recorded state:** `disa-web-server-srg`: V4R5; ZIP SHA-256 `e7936ed668282a5536b1be9713fc6d69d2be3338c7728e8c2e701c5e5f64d4bd`; `applies: true`; both review fields null. `basis` says serving/proxying HTTP; `evidence` currently names the catalogue, not a completed worksheet. V-260896–V-260902 rekey in order to V-264360–V-264366. V-206420 is removed without a same-STIG-ID replacement.
 
 **Options and consequences:**
 
-1. Retain `applies: true` after a fresh 126-row worksheet; later set profile `evidence`/`basis` to the actual assessment and obtain the owner’s real review. Along with question 4, this can clear F5.
+1. Retain `applies: true` after a fresh 126-row worksheet; later set profile `evidence`/`basis` to the actual assessment and obtain the owner’s real review. Along with question 5, this can clear F5.
 2. Narrow individual rules using `not-applicable`, `other-layer` or exact `covered_by` evidence in the worksheet; source `applies` stays true whenever any rule applies. Both source reviews are still needed for F5.
 3. Defer the review while individual rows remain undecided. Preserve the present applicability and F5 failures.
 
 **Recommendation (not a review):** Retain the source-level yes as the proposed outcome, subject to the owner’s rule review. Generate with `python3 scripts/worksheets.py applicability new --source disa-web-server-srg --image reference-web-server --also disa-application-server-srg --out examples/reference-web-server/applicability/web-server-v4r5.json`. Check it using the existing `applicability check` command; do not copy old signatures.
 
-Exact new/rekeyed Web Server identities and CCIs for question 5 (all currently await rule-level owner assessment):
+Exact new/rekeyed Web Server identities and CCIs for question 6 (all currently await rule-level owner assessment):
+
 
 | Group ID / exact rule ID | CCI → current control join | Current severity |
 | --- | --- | --- |
@@ -168,34 +198,12 @@ Exact new/rekeyed Web Server identities and CCIs for question 5 (all currently a
 | [V-279028](../srg/web-server-srg/rules/V-279028.md) / `SV-279028r1138077_rule` | CCI-002205 → AC-4 (17); CCI-000366 → CM-6 b | medium |
 | [V-279029](../srg/web-server-srg/rules/V-279029.md) / `SV-279029r1138083_rule` | CCI-003376 → SA-22 a | high |
 
-## 6. FIPS position: IA-7, SC-13 and images protecting CUI
-
-GPOS V-203649 now discusses only FIPS 140-3, while Application Server V-204758 still names FIPS 140-2. A cipher name, TLS handshake or configuration flag does not establish validated-module use in its allowed environment. Images performing their own CUI encryption need a position distinct from the platform secret store.
-
-**Recorded state:** Baseline IA-7 and SC-13 remain `research-required`; reference IA-7 is `not-applicable`, SC-13 `research-required`, both unreviewed. No FIPS claim exists. SC-13’s relevant RHEL CCI is CCI-002450 (question 3).
-| Group ID / exact rule ID | CCI → current control join | Current severity |
-| --- | --- | --- |
-| [V-204758](../srg/application-server-srg/rules/V-204758.md) / `SV-204758r1265176_rule` | CCI-000803 → IA-7 | high |
-
-**Options and consequences:**
-
-1. Keep SC-13 unresolved and reconsider IA-7’s rationale pending a module/version/environment evidence inventory; later amend `decisions.json` rationale/statement if directed. No F5 change.
-2. Require validated image cryptography for the applicable CUI use case; later amend `docs/standard/criteria.md`, related determinations and package evidence only after documenting the validation boundary. No F5 automatically clears.
-3. Use a documented platform encryption boundary if the image does not perform the protected function; update package/control handoffs based on actual deployment evidence. No F5 change.
-
-**Recommendation (not a review):** Keep the FIPS claim open until validation evidence exists. Reassess IA-7 independently; absence of a claim is not by itself proof of inapplicability.
-
-GPOS counterpart:
-
-| Group ID / exact rule ID | CCI → current control join | Current severity |
-| --- | --- | --- |
-| [V-203649](../srg/general-purpose-operating-system-srg/rules/V-203649.md) / `SV-203649r1268232_rule` | CCI-000803 → IA-7 | medium |
-
 ## 7. Password maximum: retain or change local policy
 
 GPOS and Container Platform change the maximum password lifetime from 60 to 180 days. This permits a longer maximum but does not force local policy to relax. The static image has no password accounts; platform and organization identities still need their owners’ decision.
 
 **Recorded state:** IA-5(1) remains `research-required` in the baseline and `not-applicable` in the reference decisions. No image criterion sets a password lifetime; no local policy change is recorded.
+
 | Group ID / exact rule ID | CCI → current control join | Current severity |
 | --- | --- | --- |
 | [V-203632](../srg/general-purpose-operating-system-srg/rules/V-203632.md) / `SV-203632r1268211_rule` | CCI-004066 → IA-5 (1) (h) | medium |
@@ -210,6 +218,7 @@ GPOS and Container Platform change the maximum password lifetime from 60 to 180 
 
 Platform counterpart:
 
+
 | Group ID / exact rule ID | CCI → current control join | Current severity |
 | --- | --- | --- |
 | [V-233098](../srg/container-platform-srg/rules/V-233098.md) / `SV-233098r1268077_rule` | CCI-004066 → IA-5 (1) (h) | medium |
@@ -219,6 +228,7 @@ Platform counterpart:
 V-206443 now requires installation within 30 days rather than just checking. Refreshing a lock, scanning an image or signing a release proves neither timely deployment nor replacement of running containers. IMG-04 and IMG-22 cover parts of the supply chain, while rollout needs a deployment owner.
 
 **Recorded state:** V-206443/CCI-002605 joins SI-2; IMG-04/IMG-22 do not gain a compliance claim. The roadmap still asks for attested refresh evidence for IMG-04.
+
 | Group ID / exact rule ID | CCI → current control join | Current severity |
 | --- | --- | --- |
 | [V-206443](../srg/web-server-srg/rules/V-206443.md) / `SV-206443r1138080_rule` | CCI-002605 → SI-2 c | medium |
@@ -236,6 +246,7 @@ V-206443 now requires installation within 30 days rather than just checking. Ref
 V-257580 now retains four module load/unload audit rules covering b32 and b64. These are node kernel/audit configuration, not image stdout logging; copying them into the image would misplace responsibility.
 
 **Recorded state:** OpenShift V2R7 is rendered; V-257580/CCI-000172 joins AU-12. Reference AU-12 is unreviewed `image-owned` for HTTP logs only; node evidence is not refreshed by adoption.
+
 | Group ID / exact rule ID | CCI → current control join | Current severity |
 | --- | --- | --- |
 | [V-257580](../srg/red-hat-openshift-container-platform-4-x-stig/rules/V-257580.md) / `SV-257580r1262592_rule` | CCI-000172 → AU-12 c | medium |
@@ -253,6 +264,7 @@ V-257580 now retains four module load/unload audit rules covering b32 and b64. T
 V-257564 replaces a version-specific documentation link with an instruction to use appropriate product documentation; its encryption requirement is unchanged. V-206407 changes its at-rest example from SHA1 to AES-256. Mounted secret support in IMG-16/IMG-17 does not demonstrate keystore encryption or encrypted storage.
 
 **Recorded state:** PLT-06 retains keystore responsibility; SC-28(1) remains deployment-configured. No new image encryption criterion or validation claim was adopted.
+
 | Group ID / exact rule ID | CCI → current control join | Current severity |
 | --- | --- | --- |
 | [V-257564](../srg/red-hat-openshift-container-platform-4-x-stig/rules/V-257564.md) / `SV-257564r1262594_rule` | CCI-002476 → SC-28 (1) | medium |
@@ -263,9 +275,10 @@ V-257564 replaces a version-specific documentation link with an instruction to u
 2. If the image stores protected information itself, separately assess V-206407 and question 2 and amend the affected package/control statement after evidence review. No F5 change.
 3. Defer at-rest claims until the storage and secret boundaries are known. No tests become green.
 
-**Recommendation (not a review):** Update version-appropriate evidence, keeping module validation (question 6) separate from an encryption algorithm example.
+**Recommendation (not a review):** Update version-appropriate evidence, keeping module validation (question 4) separate from an encryption algorithm example.
 
 Web counterpart:
+
 
 | Group ID / exact rule ID | CCI → current control join | Current severity |
 | --- | --- | --- |
@@ -276,6 +289,7 @@ Web counterpart:
 RHEL adds cron/useradd auditing, changes many audit commands and removes ten rules. Removal from a product release does not waive the underlying control, and a container without cron or useradd cannot provide host audit evidence.
 
 **Recorded state:** V-279936/CCI-000172 and V-288832/CCI-000130 are new audit rules. Removed: V-257829, V-257836, V-257987, V-257988, V-258002, V-258062, V-258076, V-258172, V-258226, V-258237. Their old exact rule IDs/CCIs and text remain in the [RHEL removed-rule diff](2026-11-disa-refresh.md#disa-rhel9-stig); current catalogue correctly has no entries for them.
+
 | Group ID / exact rule ID | CCI → current control join | Current severity |
 | --- | --- | --- |
 | [V-279936](../srg/red-hat-enterprise-linux-9-stig/rules/V-279936.md) / `SV-279936r1210929_rule` | CCI-000172 → AU-12 c | medium |
@@ -478,7 +492,7 @@ These control answers were already unreviewed before the DISA refresh. They desc
 | Control | Current determination | Recommendation (not a review) |
 | --- | --- | --- |
 | [AU-10](../crosswalk/controls/au-10.md) | `not-applicable`; unreviewed | Decide question 14 before confirming. |
-| [IA-7](../crosswalk/controls/ia-7.md) | `not-applicable`; unreviewed | Reassess module boundary and question 6; do not batch-confirm. |
+| [IA-7](../crosswalk/controls/ia-7.md) | `not-applicable`; unreviewed | Reassess module boundary and question 4; do not batch-confirm. |
 | SI-4(10) | `not-applicable`; unreviewed | Reconsider inherited platform monitoring versus not-applicable; cite PLT-16. |
 | SI-8 | `not-applicable`; unreviewed | Retain only for this image’s documented absent function. |
 | SI-8(2) | `not-applicable`; unreviewed | Retain only for this image’s documented absent function. |
@@ -651,7 +665,7 @@ scanner, runtime test, architecture validation, new source retrieval, module
 validation or deployment evidence is performed locally for this document.
 
 First owner questions, in order: **1** log off-loading responsibility/evidence;
-**2** Web Server CAT I password and at-rest scope (take its two rules one at a
+**2** Web Server CAT I password and at-rest scope (take its three rules one at a
 time); **3** RHEL CAT I host/UBI responsibility (take its rules one at a time).
 Answers are to be recorded later through the owner’s review process, not by
 checking boxes or signing this draft.
