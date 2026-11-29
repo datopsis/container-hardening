@@ -1,7 +1,7 @@
 # 2026-11 owner decision worksheet
 
 Draft reference for [PR #25](https://github.com/datopsis/container-hardening/pull/25),
-prepared 2026-11-29 following the owner's direction to proceed. **Owner decisions are recorded under questions 1–10; all rule-level
+prepared 2026-11-29 following the owner's direction to proceed. **Owner decisions are recorded under questions 1–14; all rule-level
 determinations remain proposals. No review metadata or approvals are supplied.**
 Ask one numbered question at a time. CAT I items come first; later dependencies
 may remain open. Source adoption is already directed; the historical drift
@@ -148,6 +148,10 @@ Host/service rows are not blanket container requirements.
 | V-270177 | Host SSH client; image only if SSH client use exists | openssh-clients inventory and actual use | Effective client cipher configuration | Active client crypto module/version/environment |
 | V-270178 | Host SSH client; image only if SSH client use exists | openssh-clients inventory and actual use | Effective client MAC configuration | Active client crypto module/version/environment |
 | V-288833 | Host and UBI OpenSSL consumers assessed separately | OpenSSL library/package inventory | openssl.cnf inclusion of crypto-policy backend and actual consumer behavior | Exact module/version/environment and applicable validation boundary |
+
+The decision-3 matrix also includes the [removed-rule disposition register](#decision-3-matrix-extension-removed-rhel-rules)
+and changed/new audit-rule rows under question 11. These are one evidence plan,
+not a new host assessment or a claim that old requirements disappeared.
 
 ## 4. CAT I-linked FIPS position: IA-7, SC-13 and images protecting CUI
 
@@ -423,6 +427,8 @@ recommendation is retained for context and is superseded by the owner’s deferr
 
 ## 11. RHEL removed rules, audit changes and replacements
 
+Owner decision 2026-11-29: Fold RHEL removed/changed audit rules into the decision-3 per-rule host/UBI matrix. Track each removed rule’s old Group ID and CCI, and classify it as obsolete, replaced by an exact new rule, or absent function. Surviving controls require host evidence through the decision-9 platform-neutral workflow; a rule’s removal is not a waiver.
+
 RHEL adds cron/useradd auditing, changes many audit commands and removes ten rules. Removal from a product release does not waive the underlying control, and a container without cron or useradd cannot provide host audit evidence.
 
 **Recorded state:** V-279936/CCI-000172 and V-288832/CCI-000130 are new audit rules. Removed: V-257829, V-257836, V-257987, V-257988, V-258002, V-258062, V-258076, V-258172, V-258226, V-258237. Their old exact rule IDs/CCIs and text remain in the [RHEL removed-rule diff](2026-11-disa-refresh.md#disa-rhel9-stig); current catalogue correctly has no entries for them.
@@ -439,7 +445,98 @@ RHEL adds cron/useradd auditing, changes many audit commands and removes ten rul
 
 **Recommendation (not a review):** Use the matrix, explicitly distinguishing product obsolescence from a replacement requirement and from a genuinely absent function.
 
+
+### Decision-3 matrix extension: removed RHEL rules
+
+This is the removed-rule part of the same host/UBI matrix as question 3.
+The **owner has decided the disposition process**, not approved a classification
+for any real host. Each classification below is a **proposal** with its boundary
+and required proof. The reference image is the anonymous nginx example in this
+repository, not every Datopsis image. An absent function in that image never
+establishes absence on its host, in a database image, or in another deployment.
+
+Host owners must maintain a separate disposition per actual host/platform:
+`obsolete` requires authoritative product/version evidence; `replaced by <rule>`
+requires exact rule comparison and evidence covering residual requirements;
+`absent function` requires inventory/effective-configuration proof. None is a
+waiver of surviving controls. No obsolete-host conclusion is established here.
+The [historical diff](2026-11-disa-refresh.md#disa-rhel9-stig) preserves old checks
+and fixes even though the old pages are absent from the current catalogue.
+
+| Old Group ID / exact old rule ID | Old CCI(s) | Proposed classification and boundary | Host/UBI evidence still required through decision 9 |
+| --- | --- | --- | --- |
+| V-257829 / `SV-257829r1044896_rule` | CCI-000381 | PROPOSAL: absent function — no NIS server in the reference HTTP image; package prohibition is still a minimal-software check. | Verify ypserv/package and service inventory on each host/image; retain CM-7 evidence even when the old product rule is gone. |
+| V-257836 / `SV-257836r1044908_rule` | CCI-000366 | PROPOSAL: absent function — no routing-daemon function in the reference HTTP image. | Verify quagga/routing package and service inventory per host; do not infer package obsolescence from removal. Retain CM-6 scope. |
+| V-257987 / `SV-257987r1014852_rule` | CCI-001453 | PROPOSAL: absent function — no sshd in the reference image; host SSH remains in scope separately. | Host owner must assess system-policy inclusion and actual SSH policy consumption, alongside V-257989/V-257991/V-258241; these are related current checks, not an asserted exact replacement. |
+| V-257988 / `SV-257988r1051234_rule` | CCI-001453 | PROPOSAL: absent function — no SSH server connections originate as a service of the reference image. | Verify host sshd scope and effective approved ciphers under V-257989, preserving proof that policy is consumed; do not infer a one-to-one replacement from shared CCI. |
+| V-258002 / `SV-258002r991589_rule` | CCI-000366 | PROPOSAL: absent function — no sshd compression configuration in the reference image. | Host owner supplies effective SSH compression policy or authoritative obsolete/replacement rationale; related cipher rules do not cover compression. |
+| V-258062 / `SV-258062r991589_rule` | CCI-000366 | PROPOSAL: absent function — no interactive user initialization workflow in the reference image. | Inventory actual host interactive-user initialization files and executable permissions; preserve CM-6 evidence, including service initialization where relevant. |
+| V-258076 / `SV-258076r991589_rule` | CCI-000366 | PROPOSAL: absent function — no interactive account login in the reference image. | Host owner identifies actual PAM/login mechanisms and last-login behavior; removal alone does not establish obsolete functionality. |
+| V-258172 / `SV-258172r958444_rule` | CCI-000171 | PROPOSAL: replaced by V-258171 for host audit-configuration file permissions; the new check explicitly includes auditd.conf at 0600 or less permissive. | Verify /etc/audit/rules.d/*.rules, /etc/audit/audit.rules and /etc/audit/auditd.conf under V-258171; preserve restricted audit-event selection. No image auditd claim. |
+| V-258226 / `SV-258226r958846_rule` | CCI-000172, CCI-002884 | PROPOSAL: absent function — no tallylog/account-login audit facility in the reference image. | Host owner proves whether tallylog exists/is used; if absent, identify current account-audit mechanisms and retain their evidence. Do not call faillock an exact replacement without a scope comparison; retain both historical CCIs. |
+| V-258237 / `SV-258237r1051256_rule` | CCI-000803 | PROPOSAL: absent function — no Kerberos authentication-to-module workflow in the reference HTTP image; IA-7 itself remains separately open. | Host/crypto owner inventories actual Kerberos and module use plus effective policy and validation evidence under decision 4; do not infer IA-7 NA from an absent FIPS claim. |
+
+The V-258172 → [V-258171](../srg/red-hat-enterprise-linux-9-stig/rules/V-258171.md)
+comparison uses the actual new file list and stricter mode, not just its shared
+CCI-000171. Its exact current rule is `SV-258171r1262122_rule`. All other host
+classifications remain evidence requests even where the image proposal says
+absent function. No current finding or control is removed by this table.
+
+### Decision-3 matrix extension: changed and added audit rules
+
+The following rows identify changed RHEL audit rules from the committed per-rule
+diff plus the two new audit rules. Each needs a host-owned row keyed by node/pool,
+OS/kernel/architecture, exact source rule/CCI, configuration revision, persisted
+and effective settings, event/collector proof and status. Use decision 9’s
+platform-specific workflow; classify absent daemons/commands only with evidence.
+No current setting is asserted for a live host. Audit-command changes require
+checking the current check/fix text, not replaying an old command blindly.
+
+| Current Group ID / exact rule ID | Current CCI(s), including unmapped findings | Required host-owned evidence focus |
+| --- | --- | --- |
+| [V-258037](../srg/red-hat-enterprise-linux-9-stig/rules/V-258037.md) / `SV-258037r1268225_rule` | CCI-000169 | RHEL 9 must enable Linux audit logging for the USBGuard daemon. Verify current persisted/effective settings and applicable event/collector behavior. |
+| [V-258137](../srg/red-hat-enterprise-linux-9-stig/rules/V-258137.md) / `SV-258137r1102081_rule` | CCI-001493, CCI-001494, CCI-001495, CCI-001496 | RHEL 9 must use cryptographic mechanisms to protect the integrity of audit tools. Verify current persisted/effective settings and applicable event/collector behavior. |
+| [V-258149](../srg/red-hat-enterprise-linux-9-stig/rules/V-258149.md) / `SV-258149r1155580_rule` | CCI-001851 | RHEL 9 must be configured to forward audit records via TCP to a different system or media from the system being audited via rsyslog. Verify current persisted/effective settings and applicable event/collector behavior. |
+| [V-258156](../srg/red-hat-enterprise-linux-9-stig/rules/V-258156.md) / `SV-258156r1106364_rule` | CCI-001855 | RHEL 9 must take action when allocated audit record storage volume reaches 75 percent of the repository maximum audit record storage capacity. Verify current persisted/effective settings and applicable event/collector behavior. |
+| [V-258157](../srg/red-hat-enterprise-linux-9-stig/rules/V-258157.md) / `SV-258157r1134932_rule` | CCI-001855 | RHEL 9 must notify the system administrator (SA) and information system security officer (ISSO) (at a minimum) when allocated audit record storage volume reaches 75 percent utilization. Verify current persisted/effective settings and applicable event/collector behavior. |
+| [V-258158](../srg/red-hat-enterprise-linux-9-stig/rules/V-258158.md) / `SV-258158r1263516_rule` | CCI-001855 | RHEL 9 must take action when allocated audit record storage volume reaches 95 percent of the audit record storage capacity. Verify current persisted/effective settings and applicable event/collector behavior. |
+| [V-258167](../srg/red-hat-enterprise-linux-9-stig/rules/V-258167.md) / `SV-258167r1155630_rule` | CCI-000162, CCI-000163, CCI-000164, CCI-001314 | RHEL 9 audit logs file must have mode 0600 or less permissive to prevent unauthorized access to the audit log. Verify current persisted/effective settings and applicable event/collector behavior. |
+| [V-258171](../srg/red-hat-enterprise-linux-9-stig/rules/V-258171.md) / `SV-258171r1262122_rule` | CCI-000171 | RHEL 9 must allow only the information system security manager (ISSM) (or individuals or roles appointed by the ISSM) to select which auditable events are to be audited. Verify current persisted/effective settings and applicable event/collector behavior. |
+| [V-258173](../srg/red-hat-enterprise-linux-9-stig/rules/V-258173.md) / `SV-258173r1101933_rule` | CCI-001464, CCI-001849 | RHEL 9 must allocate an audit_backlog_limit of sufficient size to capture processes that start prior to the audit daemon. Verify current persisted/effective settings and applicable event/collector behavior. |
+| [V-258176](../srg/red-hat-enterprise-linux-9-stig/rules/V-258176.md) / `SV-258176r1155595_rule` | CCI-002233, CCI-002234 | RHEL 9 must audit uses of the "execve" system call. Verify current persisted/effective settings and applicable event/collector behavior. |
+| [V-258177](../srg/red-hat-enterprise-linux-9-stig/rules/V-258177.md) / `SV-258177r1155597_rule` | CCI-000130, CCI-000135, CCI-000169, CCI-000172, CCI-002884 | RHEL 9 must audit all uses of the chmod, fchmod, and fchmodat system calls. Verify current persisted/effective settings and applicable event/collector behavior. |
+| [V-258178](../srg/red-hat-enterprise-linux-9-stig/rules/V-258178.md) / `SV-258178r1155599_rule` | CCI-000130, CCI-000135, CCI-000169, CCI-000172, CCI-002884 | RHEL 9 must audit all uses of the chown, fchown, fchownat, and lchown system calls. Verify current persisted/effective settings and applicable event/collector behavior. |
+| [V-258187](../srg/red-hat-enterprise-linux-9-stig/rules/V-258187.md) / `SV-258187r1155603_rule` | CCI-000130, CCI-000135, CCI-000169, CCI-000172, CCI-002884 | RHEL 9 must audit all uses of the rename, unlink, rmdir, renameat, and unlinkat system calls. Verify current persisted/effective settings and applicable event/collector behavior. |
+| [V-258188](../srg/red-hat-enterprise-linux-9-stig/rules/V-258188.md) / `SV-258188r1155605_rule` | CCI-000130, CCI-000135, CCI-000169, CCI-000172, CCI-002884 | RHEL 9 must audit all uses of the truncate, ftruncate, creat, open, openat, and open_by_handle_at system calls. Verify current persisted/effective settings and applicable event/collector behavior. |
+| [V-258189](../srg/red-hat-enterprise-linux-9-stig/rules/V-258189.md) / `SV-258189r1155607_rule` | CCI-000130, CCI-000135, CCI-000169, CCI-000172, CCI-002884 | RHEL 9 must audit all uses of the delete_module system call. Verify current persisted/effective settings and applicable event/collector behavior. |
+| [V-258190](../srg/red-hat-enterprise-linux-9-stig/rules/V-258190.md) / `SV-258190r1155609_rule` | CCI-000130, CCI-000135, CCI-000169, CCI-000172, CCI-002884 | RHEL 9 must audit all uses of the init_module and finit_module system calls. Verify current persisted/effective settings and applicable event/collector behavior. |
+| [V-258194](../srg/red-hat-enterprise-linux-9-stig/rules/V-258194.md) / `SV-258194r1262123_rule` | CCI-000130, CCI-000135, CCI-000169, CCI-000172, CCI-002884 | RHEL 9 must audit all uses of the gpasswd command. Verify current persisted/effective settings and applicable event/collector behavior. |
+| [V-258198](../srg/red-hat-enterprise-linux-9-stig/rules/V-258198.md) / `SV-258198r1262124_rule` | CCI-000130, CCI-000135, CCI-000169, CCI-000172, CCI-002884 | RHEL 9 must audit all uses of the passwd command. Verify current persisted/effective settings and applicable event/collector behavior. |
+| [V-258215](../srg/red-hat-enterprise-linux-9-stig/rules/V-258215.md) / `SV-258215r1155611_rule` | CCI-000130, CCI-000169, CCI-000172, CCI-002884 | Successful/unsuccessful uses of the umount system call in RHEL 9 must generate an audit record. Verify current persisted/effective settings and applicable event/collector behavior. |
+| [V-258217](../srg/red-hat-enterprise-linux-9-stig/rules/V-258217.md) / `SV-258217r1210919_rule` | CCI-000018, CCI-000130, CCI-000135, CCI-000169, CCI-000172, CCI-001403, CCI-001404, CCI-001405, CCI-002130, CCI-000015, CCI-002884, CCI-002132 (unmapped) | RHEL 9 must generate audit records for all account creations, modifications, disabling, and termination events that affect /etc/sudoers. Verify current persisted/effective settings and applicable event/collector behavior. |
+| [V-258218](../srg/red-hat-enterprise-linux-9-stig/rules/V-258218.md) / `SV-258218r1210920_rule` | CCI-000018, CCI-000130, CCI-000135, CCI-000169, CCI-000172, CCI-001403, CCI-001404, CCI-001405, CCI-002130, CCI-000015, CCI-002884, CCI-002132 (unmapped) | RHEL 9 must generate audit records for all account creations, modifications, disabling, and termination events that affect /etc/sudoers.d/directory. Verify current persisted/effective settings and applicable event/collector behavior. |
+| [V-258219](../srg/red-hat-enterprise-linux-9-stig/rules/V-258219.md) / `SV-258219r1210921_rule` | CCI-000018, CCI-000130, CCI-000135, CCI-000169, CCI-000172, CCI-001403, CCI-001404, CCI-001405, CCI-002130, CCI-000015, CCI-002884, CCI-002132 (unmapped) | RHEL 9 must generate audit records for all account creations, modifications, disabling, and termination events that affect /etc/group. Verify current persisted/effective settings and applicable event/collector behavior. |
+| [V-258220](../srg/red-hat-enterprise-linux-9-stig/rules/V-258220.md) / `SV-258220r1210922_rule` | CCI-000018, CCI-000130, CCI-000135, CCI-000169, CCI-000172, CCI-001403, CCI-001404, CCI-001405, CCI-002130, CCI-000015, CCI-002884, CCI-002132 (unmapped) | RHEL 9 must generate audit records for all account creations, modifications, disabling, and termination events that affect /etc/gshadow. Verify current persisted/effective settings and applicable event/collector behavior. |
+| [V-258221](../srg/red-hat-enterprise-linux-9-stig/rules/V-258221.md) / `SV-258221r1262128_rule` | CCI-000018, CCI-000130, CCI-000135, CCI-000169, CCI-000172, CCI-001403, CCI-001404, CCI-001405, CCI-002130, CCI-000015, CCI-002884, CCI-002132 (unmapped) | RHEL 9 must generate audit records for all account creations, modifications, disabling, and termination events that affect /etc/security/opasswd. Verify current persisted/effective settings and applicable event/collector behavior. |
+| [V-258222](../srg/red-hat-enterprise-linux-9-stig/rules/V-258222.md) / `SV-258222r1210924_rule` | CCI-000015, CCI-000018, CCI-000130, CCI-000135, CCI-000169, CCI-000172, CCI-001403, CCI-001404, CCI-001405, CCI-002130, CCI-002884, CCI-001683 (unmapped), CCI-001684 (unmapped), CCI-001685 (unmapped), CCI-001686 (unmapped), CCI-002132 (unmapped) | RHEL 9 must generate audit records for all account creations, modifications, disabling, and termination events that affect /etc/passwd. Verify current persisted/effective settings and applicable event/collector behavior. |
+| [V-258223](../srg/red-hat-enterprise-linux-9-stig/rules/V-258223.md) / `SV-258223r1210925_rule` | CCI-000018, CCI-000130, CCI-000135, CCI-000169, CCI-000172, CCI-001403, CCI-001404, CCI-001405, CCI-002130, CCI-000015, CCI-002884, CCI-002132 (unmapped) | RHEL 9 must generate audit records for all account creations, modifications, disabling, and termination events that affect /etc/shadow. Verify current persisted/effective settings and applicable event/collector behavior. |
+| [V-258224](../srg/red-hat-enterprise-linux-9-stig/rules/V-258224.md) / `SV-258224r1210926_rule` | CCI-000172, CCI-002884 | RHEL 9 must generate audit records for all account creations, modifications, disabling, and termination events that affect /var/log/faillock. Verify current persisted/effective settings and applicable event/collector behavior. |
+| [V-258225](../srg/red-hat-enterprise-linux-9-stig/rules/V-258225.md) / `SV-258225r1210927_rule` | CCI-000130, CCI-000135, CCI-000169, CCI-000172, CCI-002884 | RHEL 9 must generate audit records for all account creations, modifications, disabling, and termination events that affect /var/log/lastlog. Verify current persisted/effective settings and applicable event/collector behavior. |
+| [V-279936](../srg/red-hat-enterprise-linux-9-stig/rules/V-279936.md) / `SV-279936r1210929_rule` | CCI-000172 | RHEL 9 must audit any script or executable called by cron as root or by any privileged user. Verify current persisted/effective settings and applicable event/collector behavior. |
+| [V-288832](../srg/red-hat-enterprise-linux-9-stig/rules/V-288832.md) / `SV-288832r1262053_rule` | CCI-000130 | RHEL 9 must audit all uses of the useradd command. Verify current persisted/effective settings and applicable event/collector behavior. |
+
+For V-258189/V-258190, connect the host module unload/load evidence directly to
+decision 9. For V-258171, also close the proposed V-258172 replacement comparison.
+For command/path watches, prove path/function presence or absence; an absent
+image command does not exclude the host command. For thresholds and file modes,
+collect effective settings and use isolated fixtures for behavioral failure
+checks; never fill a live audit filesystem to test a threshold. Preserve all
+unmapped CCIs and limitations under question 12. This table records scope and
+proof obligations, not completed host results.
+
 ## 12. RHEL CCIs without Rev 5 mappings
+
+Owner decision 2026-11-29: KEEP all 26 unmapped RHEL CCI findings visible. Record an explicit source-mapping limitation in adoption evidence. Never infer a mapping from wording. Any later adoption of a newer authoritative CCI release must be a separately reviewed source update.
 
 Twenty-six distinct CCIs have no Rev 5 mapping in the pinned CCI source. The crosswalk retains those findings. They are a source mapping problem, not permission to delete rules or invent mappings for the image or host.
 
@@ -485,6 +582,8 @@ Exact RHEL unmapped-CCI finding index (current state: unresolved source mapping)
 
 ## 13. IMG-T3 and RHEL/GPOS SCAP tailoring
 
+Owner decision 2026-11-29: Build the pinned per-rule selection from the full GPOS V3R4 catalogue first, with justified host exclusions and Group IDs/CCIs attached. Decide any required IMG-T3 status only after reviewable image evidence. SCAP execution belongs only in hosted CI.
+
 IMG-T3 remains a target. A RHEL host SCAP profile must be tailored against image functions and mapped back to GPOS; host-only tests cannot become image obligations through a source refresh. This also affects unresolved CM-6 and CM-6(1).
 
 **Recorded state:** No agreed GPOS-derived selection; no benchmark evidence closing reference CM-6/CM-6(1). IMG-T3 is not required. Full GPOS V3R4 catalogue is the selection universe, not merely changed IDs.
@@ -496,7 +595,34 @@ IMG-T3 remains a target. A RHEL host SCAP profile must be tailored against image
 
 **Recommendation (not a review):** Prepare the selection first; decide any future required status only after reviewable image evidence. Run actual SCAP/image checks in existing hosted CI only.
 
+
+### Pinned selection work order — not an executed SCAP assessment
+
+Start from **all 202 GPOS V3R4 rules**, not just the changed rules. Register pin:
+ZIP SHA-256 `2f39169c6e6640972eeee82c046f4af81c2c87c4134cc6cc57e8d46c864967e2`;
+XCCDF `U_GPOS_SRG_V3R4_Manual-xccdf.xml`, SHA-256
+`e554d4278ddaea582343bee66185fa9e47da71f97e49c027e4fd5e01e8abcd4f`.
+The [rendered catalogue](../srg/general-purpose-operating-system-srg/README.md)
+and `artifacts/crosswalk.json` supply exact Group IDs and CCIs for the ledger.
+
+For each row, record Group ID, rule ID, CCIs, proposed image/host scope and
+reason, retained requirement or justified host exclusion, exact candidate SCAP
+rule/profile ID and benchmark/content digest, evidence method, and any mapping
+gap. Pin the selected SCAP Security Guide/RHEL profile independently before
+execution; a product rule with similar text is not an established GPOS mapping.
+Host exclusions must point to decision 3/9 evidence ownership, not be copied
+from a host profile into an image exemption. Preserve requirements with no
+available automated SCAP rule as explicit evidence gaps.
+
+This decision records the selection-first work order, not a completed 202-row
+selection or unavailable SCAP identifiers. No benchmark is acquired and no SCAP
+scan runs here. Build and review the ledger before changing IMG-T3 status;
+execute any later image/SCAP qualification only in hosted CI, with the applicable
+native amd64/arm64 evidence. IMG-T3 stays a target and CM-6/CM-6(1) remain open.
+
 ## 14. AU-10 non-repudiation
+
+Owner decision 2026-11-29: DEFERRED. Break AU-10 down into separate questions for every associated rule/CCI and boundary, stating current reference-image behavior, evidence needed, options and recommendations clearly marked as proposals. This is not a review or an origination change.
 
 Anonymous HTTP does not automatically settle all non-repudiation needs. Release signing concerns the produced image; it does not identify the actor behind a request. The current statement combines these two boundaries and needs a deliberate reading.
 
@@ -509,6 +635,130 @@ Anonymous HTTP does not automatically settle all non-repudiation needs. Release 
 3. Leave this decision unreviewed pending the application owner’s requirements. F5 unchanged.
 
 **Recommendation (not a review):** Confirm whether any runtime action requires attribution before retaining the current determination. Release provenance alone cannot answer that question.
+
+
+### AU-10 granular questions — all DEFERRED, recommendations are proposals
+
+The current [AU-10 crosswalk](../crosswalk/controls/au-10.md) contains exactly
+**three Group IDs, each with CCI-000166**, reaching AU-10. The rows below keep
+their source-specific questions separate. ASD and Database are conditional
+reference-only sources; listing their rules does not newly adopt them for the
+reference image. The Application Server draft conservatively proposes `applies`
+for V-204715, but that is not an owner-confirmed rule or source determination.
+
+The evidence baseline is the reference image in this repository, not the
+separate Datopsis application images. Its
+[nginx configuration](../../examples/reference-web-server/rootfs/etc/nginx/nginx.conf)
+serves static content via `try_files`, exposes no application login/admin
+endpoint, and sends access/error output to stdout/stderr. It provides no
+configured authenticated actor identifier, signed request/receipt, or per-record
+signature. No collected-log integrity or actor-attribution evidence was supplied
+by this documentation task.
+
+| Sub-question / exact associated rule | CCI / boundary | What the reference image does today | Evidence that would answer this question |
+| --- | --- | --- | --- |
+| 14A — [V-222438](../srg/application-security-and-development-stig/rules/V-222438.md), `SV-222438r1263542_rule`, APSC-DV-000590: which application actions require non-repudiation, and are digital signatures required for them? | CCI-000166 / AU-10; **request/actor attribution** and organization-defined application actions. Release provenance is only relevant if release actions are explicitly part of this application requirement. | Static anonymous HTTP; no application-user signing or receipt workflow. The current control rationale says no individual actor exists, but that is not an explicit organization-approved definition of required actions. | Application design/mission/data-sensitivity statement defining required services/commands, or explicitly stating that user non-repudiation services are not part of the design as the rule’s check permits; administrator explanation and isolated signature demonstration if required. |
+| 14B — [V-204715](../srg/application-server-srg/rules/V-204715.md), `SV-204715r960864_rule`, SRG-APP-000080-AS-000045: how are application deployment/admin and other defined actor actions attributable? | CCI-000166 / AU-10; **request/actor attribution**, including deployment/administrative actions described by this source. **Release provenance** may contribute to a specifically defined deployment action; it does not cover every actor action. | No in-image management interface or hosted application runtime. Platform administrators perform deployments outside the image. The source profile remains `applies: false`, unreviewed; the V-204715 `applies` row is only a conservative draft. | Named action/actor inventory, exact image/platform boundary, identity-to-action binding and protected records for deployment/admin actions; where release evidence is used, verify the exact digest, workflow identity and its link to the relevant actor/action. Resolve source-level scope explicitly rather than borrowing the ASD rule’s NA wording. |
+| 14C — [V-206522](../srg/database-srg/rules/V-206522.md), `SV-206522r960864_rule`, SRG-APP-000080-DB-000063: can each defined database action be bound to an individual, including behind shared application logins? | CCI-000166 / AU-10; **request/actor attribution** for data create/modify/delete and **audit-record integrity** as supporting evidence. A shared service credential alone does not identify the individual. | This reference image contains no DBMS, application data tables, or database audit configuration; it cannot pass end-user identity into a database it does not use. External log storage is platform scope and is not an in-image DBMS. | Component/data-flow inventory establishing no DBMS function for this component, or (for a real database/application path) defined protected actions, propagated user identity, table audit fields, effective DBMS auditing and an isolated shared-account trace from actor through commit to retained record. |
+
+#### 14A options — application services and commands
+
+1. **Proposal:** document a design with no application-user non-repudiation
+   service, backed by explicit organization/application scope. If confirmed by
+   the owner, that can support this rule’s stated NA condition; anonymous traffic
+   alone is not the required design record.
+2. **Proposal:** identify specific commands/messages/receipts requiring
+   non-repudiation, implement the necessary actor binding/signature service in
+   the application or a documented upstream layer, and demonstrate it in an
+   isolated fixture. Logging a request does not itself supply that service.
+3. **Proposal:** leave scope and this rule undecided until the design authority
+   defines the actions. No source/profile/control value changes in this task.
+
+**Recommendation — proposal only:** ask the design authority to enumerate
+required application actions first, or explicitly document their absence under
+the rule’s own check. Retain the deferral until that answer is evidenced; do not
+batch-confirm AU-10 from the current no-account rationale.
+
+#### 14B options — application-server and deployment actors
+
+1. **Proposal:** document the absent in-image management/runtime function and
+   assign actual deployment/admin attribution to the platform and release
+   owners, with action-specific evidence; resolve whether the Application Server
+   source/rule fits this component rather than claiming a universal exclusion.
+2. **Proposal:** if the component performs an applicable actor action, retain
+   it as an image/application obligation and demonstrate identity/action binding,
+   protected record retention and any required signatures across its boundary.
+3. **Proposal:** leave the current conservative draft unresolved while asking
+   which deployment/admin events must be protected against repudiation.
+
+**Recommendation — proposal only:** distinguish the platform deployment actor
+from an anonymous HTTP client. Ask for the platform action/identity evidence and
+resolve V-204715 on its own wording; a similar CCI or a release signature cannot
+supply a blanket `covered-by` or a completed source exclusion.
+
+#### 14C options — database actors and shared logins
+
+1. **Proposal:** document absent DBMS function for this static component only;
+   retain database obligations with actual database/application components.
+2. **Proposal:** where a real request-to-database path exists, require individual
+   identity propagation through shared service logins, audit fields and protected
+   retained records; demonstrate representative create/modify/delete operations
+   in an isolated fixture. A database service account identifies the service,
+   not automatically the person making the request.
+3. **Proposal:** defer where the component/data-flow inventory is incomplete;
+   never copy the static server’s conclusion into PostgreSQL or another image.
+
+**Recommendation — proposal only:** pursue the absent-function evidence for this
+reference component, while explicitly assigning any real DB path to its owners.
+This does not decide the overall AU-10 control or approve the Database source.
+
+### Supporting boundary questions — not additional AU-10 crosswalk rules
+
+The three associated rules above are the complete crosswalk set. The following
+two questions clarify evidence that the existing reference decision mixes into
+AU-10; they do **not** invent extra rule IDs or CCI mappings.
+
+| Sub-question | Boundary | What exists today | Evidence needed |
+| --- | --- | --- | --- |
+| 14D — what does release signing actually establish? | **Release provenance**, separate from runtime request attribution. No separate AU-10 rule/CCI is asserted for IMG-22. | The unreviewed AU-10 statement says non-repudiation of image production is met at release. The [release workflow](../../.github/workflows/reference-image.yml) contains recursive index/manifest signing, SBOM attestation and build-provenance steps; their presence is not evidence of a successful, verified release. | Actual release index and architecture digests, signature/attestation verification against intended issuer/workflow identity, repository/source/run binding, and any required link to an individual authorizer. A workflow identity must not be presented as proof of a particular human’s runtime action. |
+| 14E — can an attributed event be altered, removed or detached from its actor? | **Audit-record integrity**, supporting any required attribution; separate from proving who acted. No additional AU-10 CCI join is introduced. | Request/error streams are generated; no per-event cryptographic binding or protected central-store evidence is established here. PLT-09 defines central collection; decision 1 requires collector/interval proof and decision 9 requires platform-specific evidence. | Effective collection path, actor/event identifiers and timestamps, controlled write/read/admin access, retention/change evidence and any design-required integrity/signature mechanism; demonstrate alteration/deletion detection or prevention in an isolated fixture. An immutable anonymous record still lacks an authenticated individual. |
+
+#### 14D options — release provenance
+
+1. **Proposal:** scope IMG-22 evidence to artifact origin/integrity and maintain
+   it separately from runtime AU-10 attribution; later correct the mixed control
+   statement only after the owner chooses its intended scope.
+2. **Proposal:** if a defined deployment/release action itself needs
+   non-repudiation, connect its verified artifact provenance to the required
+   individual authorization/action records; record the exact claim boundary.
+3. **Proposal:** defer that claim until actual release artifacts and the intended
+   actor assurance are available; workflow code alone is not a passing result.
+
+**Recommendation — proposal only:** use option 1 as the evidence boundary,
+adding option 2 only for explicitly defined actions. Do not treat the existing
+unreviewed “met at release” wording as a settled AU-10 result.
+
+#### 14E options — audit integrity
+
+1. **Proposal:** use platform-owned protected collection/retention with explicit
+   identity/event binding where required; retain the decision-1 and decision-9
+   evidence links without claiming stdout completes them.
+2. **Proposal:** where the design requires stronger event-level proof, specify
+   cryptographic record binding or signatures and controlled key ownership, then
+   verify them independently of storage permissions in an isolated fixture.
+3. **Proposal:** leave the integrity evidence gap open until the actual collector
+   and retention design are known; do not infer it from TLS or image signing.
+
+**Recommendation — proposal only:** obtain the platform’s concrete event,
+identity and integrity evidence first. Apply stronger cryptographic mechanisms
+only when required by the chosen design, and keep any module-validation claim
+under decision 4. Integrity supports attribution; neither alone settles AU-10.
+
+**Decision status after this breakdown:** AU-10 remains **DEFERRED**. Its
+`not-applicable` origination and statement in the existing control decisions are
+unchanged and unreviewed. The owner must decide 14A–14E separately before any
+later control statement or determination is amended. No review metadata is
+recorded, no applicability proposal is promoted, and no failing test is cleared.
 
 ## 15. TLS-dependent control readings
 
@@ -805,5 +1055,5 @@ validation or deployment evidence is performed locally for this document.
 First owner questions, in order: **1** log off-loading responsibility/evidence;
 **2** Web Server CAT I password and at-rest scope (take its three rules one at a
 time); **3** RHEL CAT I host/UBI responsibility (take its rules one at a time).
-The owner has now answered questions 1–10 as recorded above (10 deferred); the remaining
+The owner has now answered questions 1–14 as recorded above (10 and 14 deferred); the remaining
 questions and all rule proposals still await owner decisions/reviews.

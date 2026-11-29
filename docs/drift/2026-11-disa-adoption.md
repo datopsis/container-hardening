@@ -82,3 +82,20 @@ These decisions remain unchanged and unreviewed by this adoption:
 - The reference image's 57 control decisions, including AU-10, TLS-dependent
   controls, SC-10 and IA-7, still need owner review. No review signature or date
   is supplied by this adoption.
+
+## Source-mapping limitation retained by owner decision
+
+Owner decision 2026-11-29: KEEP all 26 distinct unmapped RHEL CCI findings
+visible. This adoption has an explicit source-mapping limitation: the pinned
+DISA CCI list supplies no Rev 5 mapping for these findings. No requirement,
+finding or surviving control is waived, and no local mapping may be inferred
+from wording. Any newer authoritative CCI release is a separately reviewed
+source update, not an automatic repair or part of this decision record.
+
+The [owner worksheet, question 12](2026-11-owner-worksheet.md#12-rhel-ccis-without-rev-5-mappings)
+retains all 26 CCI IDs and their affected RHEL Group IDs; the generated crosswalk
+remains unchanged. Questions 3, 9 and 11 assign surviving host evidence to the
+platform-specific workflow and per-rule host/UBI matrix. The directions in
+questions 11–14 are decision records only: they do not complete an applicability
+review, change control originations, supply FIPS validation, or make IMG-T3
+required. AU-10 remains deferred pending its granular questions.
