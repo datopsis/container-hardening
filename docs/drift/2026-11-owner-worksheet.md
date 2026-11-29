@@ -1,7 +1,7 @@
 # 2026-11 owner decision worksheet
 
 Draft reference for [PR #25](https://github.com/datopsis/container-hardening/pull/25),
-prepared 2026-11-29 following the owner's direction to proceed. **Owner decisions are recorded under questions 1–6; all rule-level
+prepared 2026-11-29 following the owner's direction to proceed. **Owner decisions are recorded under questions 1–10; all rule-level
 determinations remain proposals. No review metadata or approvals are supplied.**
 Ask one numbered question at a time. CAT I items come first; later dependencies
 may remain open. Source adoption is already directed; the historical drift
@@ -253,6 +253,8 @@ owner-directed reassessment.
 
 ## 7. Password maximum: retain or change local policy
 
+Owner decision 2026-11-29: KEEP the current stricter local password maximum for V-203632 and V-233098 until identity owners explicitly choose otherwise. Record this as an identity-owner handoff, not an image setting. Separately validate the image’s no-password scope.
+
 GPOS and Container Platform change the maximum password lifetime from 60 to 180 days. This permits a longer maximum but does not force local policy to relax. The static image has no password accounts; platform and organization identities still need their owners’ decision.
 
 **Recorded state:** IA-5(1) remains `research-required` in the baseline and `not-applicable` in the reference decisions. No image criterion sets a password lifetime; no local policy change is recorded.
@@ -276,7 +278,20 @@ Platform counterpart:
 | --- | --- | --- |
 | [V-233098](../srg/container-platform-srg/rules/V-233098.md) / `SV-233098r1268077_rule` | CCI-004066 → IA-5 (1) (h) | medium |
 
+
+### Identity-owner handoff
+
+The identity owner must identify the authoritative local maximum, covered
+identity systems and policy version, retain the stricter maximum, and record
+any later explicit policy choice. This document does not invent the existing
+number or relax it to 180 days. The image owner separately supplies the
+configuration/account/authenticator inventory demonstrating no password
+processing; account-free scope is not established by this policy decision.
+No image lifetime setting or applicability value changes here.
+
 ## 8. Install security updates within 30 days
+
+Owner decision 2026-11-29: V-206443 is applicable and UNMET until rollout evidence exists, with the deployment owner responsible. Define a dated evidence chain discovery → build → release → rollout, including the installed/running image digest and rollout date alongside release evidence. IMG-04/IMG-22 gain no compliance claim.
 
 V-206443 now requires installation within 30 days rather than just checking. Refreshing a lock, scanning an image or signing a release proves neither timely deployment nor replacement of running containers. IMG-04 and IMG-22 cover parts of the supply chain, while rollout needs a deployment owner.
 
@@ -294,7 +309,24 @@ V-206443 now requires installation within 30 days rather than just checking. Ref
 
 **Recommendation (not a review):** Require installed/running digest and rollout date alongside release evidence; retain the gap until those exist.
 
-## 9. OpenShift node module audit evidence
+
+### Applicable, UNMET: installation evidence handoff
+
+Responsible role: **deployment owner** (named operator and target environment
+must be supplied in the actual deployment record; none is fabricated here).
+For each affected update, retain discovery/advisory date and required deadline,
+build time and candidate digest, release time with signature/provenance evidence,
+then rollout completion date and the digest actually installed/running on every
+in-scope workload. Link each stage to the same update, architecture manifests
+and release index; a mutable tag is insufficient. Record superseded workloads,
+failed/partial rollouts and deadline misses. Installation remains **UNMET** until
+this chain reaches verified rollout; rebuilding, checking, signing or publishing
+alone cannot close it. This is a deployment obligation record, not a new claim
+for IMG-04/IMG-22, a profile review, or an implemented checker change.
+
+## 9. Platform-neutral node module audit evidence
+
+Owner decision 2026-11-29: Establish a PLATFORM-NEUTRAL standing PLT-13 handoff: every deployment platform (OpenShift, Podman/Compose hosts, Kubernetes and others) must have its own evidence workflow proving node kernel-module load/unload audit rules or platform equivalents are applied to the same required coverage, before release on that platform. The image makes no node claim. Current real hosts are in scope through the decision-3 RHEL host/UBI matrix; the matrix is not itself proof that rules are installed.
 
 V-257580 now retains four module load/unload audit rules covering b32 and b64. These are node kernel/audit configuration, not image stdout logging; copying them into the image would misplace responsibility.
 
@@ -312,7 +344,49 @@ V-257580 now retains four module load/unload audit rules covering b32 and b64. T
 
 **Recommendation (not a review):** Request node evidence from the platform owner; do not expand IMG-19 or reference AU-12 to claim node coverage.
 
+
+### Standing PLT-13 workflow concept: prerequisite per deployment platform
+
+This is the owner’s standing platform handoff recorded in the worksheet; no
+normative file, checker, profile or CI job is changed in this documentation task.
+Release **on a given platform** requires that platform’s evidence, not a pass
+borrowed from another runtime or from an image build. Platform owners must:
+
+1. Inventory every eligible worker/host and node pool, OS/kernel, architecture,
+   audit subsystem and configuration revision. Connect current RHEL/UBI hosts to
+   decision 3’s matrix; include newly added nodes and pools before admission.
+2. Configure persistent and loaded kernel-module auditing through that platform’s
+   supported management path. For OpenShift use reviewed node/MachineConfig
+   rollout; for Kubernetes use its node provisioning/configuration management;
+   for Podman/Compose apply the host audit policy. Containers share the host
+   kernel: no workload container config can establish these host rules.
+3. Collect read-only evidence of persisted policy, loaded/effective rules,
+   enabled audit service, node coverage and a timestamped audit-to-collector
+   handoff. V-257580 checks b64 and b32 `init_module,finit_module` load coverage
+   and `delete_module` unload coverage with the relevant keys. On a different
+   kernel/architecture, document supported syscall/ABI equivalents and their
+   coverage; never omit one silently or call b32 synonymous with arm64.
+4. Validate behavioral event coverage only on dedicated qualification hosts or
+   isolated hosted CI fixtures. Never load/unload kernel modules, mutate host
+   audit policy, or run destructive failure tests on a live service. Read-only
+   production collection can bind an already-qualified configuration to actual
+   nodes, but a config grep alone does not prove event delivery.
+5. Publish a platform-specific evidence bundle keyed by platform/environment,
+   host/pool IDs, policy revision, timestamp and image release digest. Include
+   the collector receipt/interval evidence from decision 1. Missing nodes,
+   unsupported unexplained coverage, drift, failed rollout or missing event
+   evidence leave release on that platform ineligible under this owner handoff.
+   Recollect after node/kernel/policy/runtime changes and before the platform’s
+   next release; reuse qualifying unchanged evidence with explicit scope.
+
+OpenShift completion proves only the assessed OpenShift nodes; Podman/Compose
+host evidence proves only those hosts; Kubernetes pools need their own evidence.
+The image and IMG-19 make no node-kernel audit claim. Current-host inclusion in
+the RHEL matrix is an inventory/ownership link, not completed host qualification.
+
 ## 10. OpenShift keystore and Web at-rest encryption
+
+Owner decision 2026-11-29: DEFERRED pending research. The owner needs more information and described workflows for V-257564 and V-206407 before deciding keystore/at-rest protection. Prepare per-platform and per-image research and proposed evidence workflows; keep FIPS validation separate under decision 4.
 
 V-257564 replaces a version-specific documentation link with an instruction to use appropriate product documentation; its encryption requirement is unchanged. V-206407 changes its at-rest example from SHA1 to AES-256. Mounted secret support in IMG-16/IMG-17 does not demonstrate keystore encryption or encrypted storage.
 
@@ -336,6 +410,16 @@ Web counterpart:
 | Group ID / exact rule ID | CCI → current control join | Current severity |
 | --- | --- | --- |
 | [V-206407](../srg/web-server-srg/rules/V-206407.md) / `SV-206407r1029555_rule` | CCI-001199 → SC-28 | medium |
+
+
+### Research handoff — decision deferred
+
+See [at-rest research](2026-11-at-rest-research.md) for vendor-supported
+mechanisms, pinned repository documentation, protected-data/secret boundaries,
+and three **proposed** evidence workflows. The research does not select a
+platform encryption configuration, approve the earlier at-rest proposals,
+close SC-13, change applicability, or establish FIPS validation. The earlier
+recommendation is retained for context and is superseded by the owner’s deferral.
 
 ## 11. RHEL removed rules, audit changes and replacements
 
@@ -721,5 +805,5 @@ validation or deployment evidence is performed locally for this document.
 First owner questions, in order: **1** log off-loading responsibility/evidence;
 **2** Web Server CAT I password and at-rest scope (take its three rules one at a
 time); **3** RHEL CAT I host/UBI responsibility (take its rules one at a time).
-The owner has now answered questions 1–6 as recorded above; the remaining
+The owner has now answered questions 1–10 as recorded above (10 deferred); the remaining
 questions and all rule proposals still await owner decisions/reviews.
